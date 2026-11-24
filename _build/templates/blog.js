@@ -77,6 +77,25 @@
     load();
   });
 
+  // AI stack exposure check
+  d.querySelectorAll('[data-aiexpose]').forEach(function(ax){
+    var $=function(id){return ax.querySelector('#'+id)};
+    var C=[['c1','Close anything reachable without a login','critical'],['c2','Change default admin keys and rotate the provider keys behind them','critical'],['c3','Revoke any key that was ever public and move model calls server-side','critical'],['c4','Revoke keys you cannot match to a tool','high'],['c5','Patch or take offline vulnerable versions','high'],['c6','Set a usage alert and a hard monthly cap','medium']];
+    function m(v){return '$'+Math.round(v).toLocaleString('en-GB')}
+    function run(){
+      var failed=C.filter(function(c){return !$('ax-'+c[0]).checked}), crit=failed.filter(function(c){return c[2]==='critical'}).length;
+      var s=parseFloat($('ax-spend').value)||0, k=parseFloat($('ax-mult').value)||1;
+      $('ax-out').textContent=failed.length+' of '+C.length;
+      $('ax-first').textContent=failed.length?failed[0][1]:'Nothing open';
+      $('ax-alert').textContent=s?m(s*k):'Enter spend'; $('ax-cap').textContent=s?m(s*30):'Enter spend';
+      var vd=$('ax-verdict');
+      if(!failed.length){vd.className='verdict';vd.textContent='All six basics in place. Re-run this after anyone adds an AI tool or a new key.'}
+      else if(crit){vd.className='verdict warn';vd.textContent=crit+' critical gap'+(crit>1?'s':'')+'. These are what the agents find first; the FBI saw some intrusions reach privileged access in under three hours. Fix '+(crit>1?'them':'it')+' today.'}
+      else{vd.className='verdict';vd.textContent='Nothing open to the internet. Finish the remaining '+failed.length+' this week.'}
+    }
+    ax.querySelectorAll('input').forEach(function(i){i.addEventListener('input',run);i.addEventListener('change',run)}); run();
+  });
+
   // consistency rule check
   d.querySelectorAll('[data-consist]').forEach(function(cs){
     var $=function(id){return cs.querySelector('#'+id)}, ids=['cs-rule','cs-tgt','cs-best','cs-win','cs-loss'];

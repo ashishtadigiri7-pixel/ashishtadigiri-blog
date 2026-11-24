@@ -59,7 +59,7 @@
   </tbody>
 </table>
 </div>
-<p>For any browser or database server you keep, scope it down as well. Give a database server a read-only user. Put a browser server's tools at Tier 2, because a web page it reads can carry a prompt injection, which is the route the Puppeteer flaw uses.</p>
+<p>For any browser or database server you keep, scope it down as well. Give a database server a read-only user. Put a browser server's tools at Tier 2, because a web page it reads can carry a prompt injection, which is the route the Puppeteer flaw uses. The same goes for the AI tools behind your agents: here is <a href="{{SITE}}/blog/exposed-llm-api-keys/">how to check for exposed LLM API keys</a>.</p>
 
 <h2 id="worked-example"><span class="no">05</span>Worked example: a config with six servers</h2>
 <p>A hypothetical developer asked an agent to "set up GitHub, Postgres and a browser" months ago, then added a few servers by hand. The config holds six servers:</p>

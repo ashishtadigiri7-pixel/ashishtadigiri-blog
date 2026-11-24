@@ -1,6 +1,113 @@
 {
   "posts": [
     {
+      "slug": "exposed-llm-api-keys",
+      "status": "live",
+      "date": "2026-11-24",
+      "title": "The FBI saw AI agents reach admin access in under 3 hours. Check your AI keys first.",
+      "title_html": "The FBI saw AI agents reach admin access in under 3 hours. <span class=\"grad\">Check your AI keys first.</span>",
+      "dek": "Amazon caught criminal AI agents hunting for exposed model keys and open AI tools. Every hole they used was a basic one. A 30-minute check, a fix order and a checker for your own stack.",
+      "excerpt": "ARTEX agents hunted exposed LLM API keys and open AI tools. A 30-minute check, the order to fix things in, and a free exposure checker.",
+      "pillar": "ai",
+      "read": 7,
+      "keyword": "exposed LLM API keys",
+      "keywords": [
+        "ARTEX AI agent",
+        "FBI FLASH ARTEX",
+        "LiteLLM default master key",
+        "Ollama exposed to internet",
+        "Langflow CVE-2025-3248",
+        "AI API key spending limit"
+      ],
+      "seo_title": "Exposed LLM API Keys: A 30-Minute Check After the FBI Alert",
+      "meta": "AI agents are hunting exposed LLM API keys and open AI tools, the FBI and Amazon warn. A 30-minute check, a fix order and a free checker for your stack.",
+      "toc": [
+        [
+          "what-happened",
+          "What was reported"
+        ],
+        [
+          "why-keys",
+          "Why the keys are the prize"
+        ],
+        [
+          "audit",
+          "The 30-minute check"
+        ],
+        [
+          "worked-example",
+          "Worked example"
+        ],
+        [
+          "own-it",
+          "Treat AI tools like servers"
+        ],
+        [
+          "faq",
+          "FAQ"
+        ]
+      ],
+      "components": [
+        "aiexpose"
+      ],
+      "faq": [
+        [
+          "What is ARTEX?",
+          "ARTEX is an open-source agentic penetration testing framework that turns plain-language goals into commands run by AI agents. The FBI's 13 November 2026 FLASH alert says criminals have used it since at least August 2026, with some intrusions reaching privileged access in under three hours."
+        ],
+        [
+          "Which AI tools did the ARTEX agents target?",
+          "Amazon reported attacks on LLM gateways such as LiteLLM and One API and on AI app builders including Dify, Langflow, RAGFlow, Open WebUI, LobeChat and Ollama. The agents looked for exposed model keys, default admin keys, unclaimed installs and management pages with no login."
+        ],
+        [
+          "How do I check if my LLM API key is exposed?",
+          "List every active key in each provider's dashboard and revoke any you cannot match to a tool. Search your website code, committed environment files, packages, container images and notebooks for keys. Treat any key that was ever public as leaked, and set a usage alert so misuse shows up fast."
+        ],
+        [
+          "Is Ollama safe to run on a server?",
+          "Ollama has no login of its own and by default listens only on the machine it runs on. It becomes exposed when someone sets OLLAMA_HOST to 0.0.0.0 or forwards its port. If it answers from outside your network, bind it to localhost or put it behind an authenticated proxy."
+        ]
+      ],
+      "cta": {
+        "eyebrow": "Running AI tools for your business?",
+        "heading": "Find the open door before an agent does.",
+        "body": "I audit and build AI agent stacks: which tools are reachable, which keys they hold, who can spend on them, and what needs a human before it runs.",
+        "bullets": [
+          "An AI exposure audit: every tool, endpoint and key mapped to keep, close or rotate",
+          "Agents and gateways built behind private endpoints with spending limits",
+          "Fixed price, agreed before any work starts. NDA available."
+        ],
+        "secondary": [
+          "See Project Aegis",
+          "/#work"
+        ]
+      },
+      "sources": [
+        [
+          "FBI FLASH-20261113-001: Threat overview of ARTEX autonomous penetration testing framework (13 Nov 2026)",
+          "https://www.ic3.gov/csa/2026/261113.pdf"
+        ],
+        [
+          "AWS Security Blog: Amazon Threat Intelligence observes threat actors running cybercrime campaigns with ARTEX AI agents (13 Nov 2026)",
+          "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/"
+        ],
+        [
+          "The Register: Attackers are using AI agents to automate cybercrime at industrial scale, FBI and AWS warn (16 Nov 2026)",
+          "https://www.theregister.com/cyber-crime/2026/11/16/attackers-are-using-ai-agents-to-automate-cybercrime-at-industrial-scale-fbi-and-aws-warn/5310223"
+        ],
+        [
+          "Help Net Security: Langflow CVE-2025-3248 exploited, patched in 1.3.0",
+          "https://www.helpnetsecurity.com/2025/05/06/langflow-cve-2025-3248-exploited/"
+        ],
+        [
+          "OSV: CVE-2026-28797, RAGFlow SSTI leading to RCE (0.24.0 and earlier)",
+          "https://osv.dev/vulnerability/CVE-2026-28797"
+        ]
+      ],
+      "retrieved": "23 Nov 2026",
+      "disclaimer": "Figures come from the FBI's FLASH alert and Amazon's report, both dated 13 November 2026, and the vulnerability records linked above, as read on 23 November 2026. The agency, its stack and its spending are hypothetical. This is a defensive guide; it does not reproduce any exploit."
+    },
+    {
       "slug": "blusky-consistency-rule",
       "status": "live",
       "date": "2026-11-17",

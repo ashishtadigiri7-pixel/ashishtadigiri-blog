@@ -403,6 +403,29 @@ def consist_component():
 </div>
 <p class="note">Uses BluSky's method: biggest winning day divided by the sum of winning days, with losing days left out. Some firms divide by net profit instead; check your firm's help page. Runs in your browser; nothing you enter leaves the page.</p>"""
 
+def aiexpose_component():
+    checks=[("c1","Nothing AI-related answers from the internet without a login",False),
+            ("c2","Default admin keys changed (e.g. LiteLLM master key)",False),
+            ("c3","No model key in website code, public repos, packages or images",False),
+            ("c4","Every active provider key matches a tool you know",True),
+            ("c5","Tools patched (Langflow 1.3.0+, no RAGFlow 0.24.0 or older online)",False),
+            ("c6","Usage alert and hard monthly cap set with each provider",False)]
+    rows="".join(f'<label class="ck"><input type="checkbox" id="ax-{k}"{" checked" if v else ""}><span>{esc(t)}</span></label>' for k,t,v in checks)
+    return f"""<div class="calc" data-aiexpose>
+<div class="calc-head"><span class="lbl">AI stack exposure check</span></div>
+<div class="calc-body">
+<div class="inputs"><p class="ax-hint">Tick each statement that is true for every AI tool you run.</p>{rows}
+<div class="row2"><div class="field"><label for="ax-spend">Normal daily AI spend ($)</label><input id="ax-spend" type="number" inputmode="decimal" min="0" step="5" value="40"></div><div class="field"><label for="ax-mult">Alert at (times normal)</label><input id="ax-mult" type="number" inputmode="decimal" min="1" step="0.1" value="1.5"></div></div>
+</div>
+<div class="out" aria-live="polite">
+<span class="lbl">Checks failed</span>
+<div class="big"><span class="v" id="ax-out">5 of 6</span></div>
+<ul class="lines"><li>Fix first <b id="ax-first"></b></li><li>Daily spend alert <b id="ax-alert">$60</b></li><li>Monthly hard cap <b id="ax-cap">$1,200</b></li></ul>
+<div class="verdict" id="ax-verdict"></div>
+</div></div>
+</div>
+<p class="note">Based on what Amazon's threat intelligence team reported ARTEX agents looking for (13 November 2026). The cap is 30 days of normal spend. Runs in your browser; nothing you tick or enter leaves the page.</p>"""
+
 def cta_component(c, from_post=True):
     bullets = "".join(f"<li>{esc(b)}</li>" for b in c["bullets"])
     sec_label, sec_href = c["secondary"]
@@ -422,6 +445,7 @@ def build_post(p):
     body = body.replace("{{PLANNER}}", planner_component() if "planner" in p.get("components", []) else "")
     body = body.replace("{{BTCHECK}}", btcheck_component() if "btcheck" in p.get("components", []) else "")
     body = body.replace("{{TRIAGE}}", triage_component() if "triage" in p.get("components", []) else "")
+    body = body.replace("{{AIEXPOSE}}", aiexpose_component() if "aiexpose" in p.get("components", []) else "")
     body = body.replace("{{CONSIST}}", consist_component() if "consist" in p.get("components", []) else "")
     body = body.replace("{{SEASONAL}}", seasonal_component() if "seasonal" in p.get("components", []) else "")
     body = body.replace("{{SPLIT}}", split_component() if "split" in p.get("components", []) else "")

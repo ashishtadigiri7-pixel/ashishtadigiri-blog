@@ -332,3 +332,11 @@ table.pl td{padding:8px}
 /* consistency rule check */
 [data-consist] .row2 .field label{min-height:2.6em;display:flex;align-items:flex-end}
 [data-consist] .big .v{font-size:clamp(34px,5.5vw,48px);letter-spacing:-.03em}
+/* AI stack exposure check */
+[data-aiexpose] .ck{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line-2);font-size:15px;line-height:1.45;cursor:pointer}
+[data-aiexpose] .ck input{margin-top:3px;width:18px;height:18px;accent-color:var(--cyan);flex:none}
+[data-aiexpose] .ax-hint{margin:0 0 6px;font-size:14px;opacity:.8}
+[data-aiexpose] .row2{margin-top:16px}
+[data-aiexpose] .row2 .field label{min-height:2.6em;display:flex;align-items:flex-end}
+[data-aiexpose] .big .v{font-size:clamp(34px,5.5vw,48px);letter-spacing:-.03em}
+[data-aiexpose] .lines b{text-align:right;max-width:60%}
