@@ -426,6 +426,29 @@ def aiexpose_component():
 </div>
 <p class="note">Based on what Amazon's threat intelligence team reported ARTEX agents looking for (13 November 2026). The cap is 30 days of normal spend. Runs in your browser; nothing you tick or enter leaves the page.</p>"""
 
+def cuwin_component():
+    return """<div class="calc" data-cuwin>
+<div class="calc-head"><span class="lbl">Core update window planner</span></div>
+<div class="calc-body">
+<div class="inputs">
+<div class="row2"><div class="field"><label for="cw-ns">November update started</label><input id="cw-ns" type="date" value="2026-11-10"></div>
+<div class="field"><label for="cw-ne">November update completed</label><input id="cw-ne" type="date" value="2026-11-24"></div></div>
+<div class="row2"><div class="field"><label for="cw-ds">December update starts</label><input id="cw-ds" type="date" value="2026-12-15"></div>
+<div class="field"><label for="cw-ly">Adjust with last year's data</label><select id="cw-ly"><option value="1" selected>Yes</option><option value="0">No, no data from last year</option></select></div></div>
+<div class="row2"><div class="field"><label for="cw-a0">This year, clicks before</label><input id="cw-a0" type="number" inputmode="numeric" min="0" step="100" value="15000"></div>
+<div class="field"><label for="cw-a1">This year, clicks after</label><input id="cw-a1" type="number" inputmode="numeric" min="0" step="100" value="18000"></div></div>
+<div class="row2 cw-lyrow"><div class="field"><label for="cw-b0">Last year, clicks before</label><input id="cw-b0" type="number" inputmode="numeric" min="0" step="100" value="14000"></div>
+<div class="field"><label for="cw-b1">Last year, clicks after</label><input id="cw-b1" type="number" inputmode="numeric" min="0" step="100" value="18200"></div></div>
+</div>
+<div class="out" aria-live="polite">
+<span class="lbl">Clean window to measure</span>
+<div class="big"><span class="v" id="cw-out">14 days</span></div>
+<ul class="lines"><li><span>After</span> <b id="cw-post"></b></li><li><span>Before</span> <b id="cw-pre"></b></li><li class="cw-lyrow"><span>Last year, after</span> <b id="cw-lpost"></b></li><li class="cw-lyrow"><span>Last year, before</span> <b id="cw-lpre"></b></li><li><span>Clean days</span> <b id="cw-clean"></b></li><li><span>Update effect</span> <b id="cw-adj"></b></li></ul>
+<div class="verdict" id="cw-verdict"></div>
+</div></div>
+</div>
+<p class="note">The default December start is an estimate: 15 UK business days after Google's notice on 24 November 2026. Replace it with the real date when Google announces the rollout. With last year's data on, the window stops before the day that maps onto 11 December 2025, when last year's December core update began. Enter total clicks from Search Console for the windows shown. Runs in your browser; nothing you enter leaves the page.</p>"""
+
 def cta_component(c, from_post=True):
     bullets = "".join(f"<li>{esc(b)}</li>" for b in c["bullets"])
     sec_label, sec_href = c["secondary"]
@@ -447,6 +470,7 @@ def build_post(p):
     body = body.replace("{{TRIAGE}}", triage_component() if "triage" in p.get("components", []) else "")
     body = body.replace("{{AIEXPOSE}}", aiexpose_component() if "aiexpose" in p.get("components", []) else "")
     body = body.replace("{{CONSIST}}", consist_component() if "consist" in p.get("components", []) else "")
+    body = body.replace("{{CUWIN}}", cuwin_component() if "cuwin" in p.get("components", []) else "")
     body = body.replace("{{SEASONAL}}", seasonal_component() if "seasonal" in p.get("components", []) else "")
     body = body.replace("{{SPLIT}}", split_component() if "split" in p.get("components", []) else "")
     body = body.replace("{{MCPCHECK}}", mcpcheck_component() if "mcpcheck" in p.get("components", []) else "")

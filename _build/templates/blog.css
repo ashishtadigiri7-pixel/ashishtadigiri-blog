@@ -340,3 +340,9 @@ table.pl td{padding:8px}
 [data-aiexpose] .row2 .field label{min-height:2.6em;display:flex;align-items:flex-end}
 [data-aiexpose] .big .v{font-size:clamp(34px,5.5vw,48px);letter-spacing:-.03em}
 [data-aiexpose] .lines b{text-align:right;max-width:60%}
+
+[data-cuwin] input[type=date]{color-scheme:dark;min-width:0}
+[data-cuwin] .row2 .field{min-width:0}
+[data-cuwin] .row2 .field label{min-height:2.6em;display:flex;align-items:flex-end}
+[data-cuwin] .lines li span{flex:none}
+@media (max-width:480px){[data-cuwin] .row2{grid-template-columns:minmax(0,1fr)}[data-cuwin] .row2 .field label{min-height:0}}

@@ -1,6 +1,125 @@
 {
   "posts": [
     {
+      "slug": "december-2026-core-update",
+      "status": "live",
+      "date": "2026-11-27",
+      "title": "The December 2026 core update is coming. Read November before it lands.",
+      "title_html": "The December 2026 core update is coming. <span class=\"grad\">Read November before it lands.</span>",
+      "dek": "Google gave notice of its next core update the day the last one ended. Your clean window to read November is shorter than it looks: it closes on 8 December, because of last year's December update.",
+      "excerpt": "Google pre-announced the December 2026 core update. The exact windows to read November before it starts, the trap in last year's data, and a planner.",
+      "pillar": "web",
+      "read": 7,
+      "keyword": "December 2026 core update",
+      "keywords": [
+        "Google core update pre-announcement",
+        "when will the December core update start",
+        "CMA fair ranking Google notice",
+        "measure core update Search Console",
+        "core update long queries",
+        "November 2026 core update complete"
+      ],
+      "seo_title": "December 2026 Core Update: Read November Before It Lands",
+      "meta": "Google pre-announced the December 2026 core update. Get the exact Search Console windows to read November first, and why your clean window ends 8 December.",
+      "toc": [
+        [
+          "what-happened",
+          "What Google announced"
+        ],
+        [
+          "when-it-starts",
+          "When December starts"
+        ],
+        [
+          "the-trap",
+          "Last year's update in your baseline"
+        ],
+        [
+          "worked-example",
+          "Worked example: two windows"
+        ],
+        [
+          "long-queries",
+          "Long-query baseline"
+        ],
+        [
+          "help",
+          "If the drop is real"
+        ],
+        [
+          "faq",
+          "FAQ"
+        ]
+      ],
+      "components": [
+        "cuwin"
+      ],
+      "faq": [
+        [
+          "When will the December 2026 core update start?",
+          "Google has not given a date. It said the update is scheduled for December 2026, is not imminent, and will be announced the day it starts. If Google works to the UK regulator's 15-business-day notice period from its 24 November notice, the earliest start is about 15 December 2026."
+        ],
+        [
+          "Why did Google announce a core update in advance?",
+          "Google's new Search Central page says it gives advance notice for changes where UK users may see a significant ranking shift, in line with the CMA's fair ranking conduct requirement. The CMA imposed that requirement on 17 June 2026 and gave Google until 17 December 2026 to comply."
+        ],
+        [
+          "How do I measure the November 2026 core update before December's starts?",
+          "Compare clicks for 25 November to 8 December 2026 with 27 October to 9 November 2026, then divide by the change over the same days 364 days earlier. Stopping on 8 December keeps last year's December 2025 core update, which began on 11 December 2025, out of your baseline."
+        ],
+        [
+          "Should I change my site before the December core update?",
+          "Only if your seasonally adjusted November reading shows a drop of more than 10%. Then fix the pages that lost ground before mid-December. Otherwise change nothing, and once December's rollout starts, hold content changes on ranking pages until Google marks it complete."
+        ]
+      ],
+      "cta": {
+        "eyebrow": "Two core updates in six weeks?",
+        "heading": "Find out which one moved your traffic.",
+        "body": "I run technical SEO audits and performance turnarounds for sites that live on search traffic, and I read update data with the season and the overlap taken out before anything gets rewritten.",
+        "bullets": [
+          "A clean, seasonally adjusted read of November before December's update starts",
+          "A technical audit of indexing, speed and templates for pages that lost ground",
+          "Fixed price, agreed before any work starts. NDA available."
+        ],
+        "secondary": [
+          "See Project Atlas",
+          "/#work"
+        ]
+      },
+      "sources": [
+        [
+          "Google Search Status Dashboard: November 2026 core update",
+          "https://status.search.google.com/incidents/WLxcJyC6jMWMfryxsKMc"
+        ],
+        [
+          "Google Search Status Dashboard: ranking incident history (December 2026 core update, December 2025 core update)",
+          "https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history"
+        ],
+        [
+          "Google Search Central: How to stay informed on Google Search ranking updates (24 Nov 2026)",
+          "https://developers.google.com/search/docs/ranking/stay-informed"
+        ],
+        [
+          "Google Search Central: Latest documentation updates",
+          "https://developers.google.com/search/updates"
+        ],
+        [
+          "CMA: Google search fair ranking conduct requirement",
+          "https://www.gov.uk/find-digital-markets-measures/google-search-fair-ranking-conduct-requirement"
+        ],
+        [
+          "CMA: Fair ranking conduct requirement (4 Aug 2026)",
+          "https://assets.publishing.service.gov.uk/media/6a7430cf5a472b60f4ea6c8f/Fair_ranking_CR_4_Aug_2026_2.pdf"
+        ],
+        [
+          "Search Engine Roundtable: Google December 2026 core update preannounced (24 Nov 2026)",
+          "https://www.seroundtable.com/google-december-2026-core-update-42615.html"
+        ]
+      ],
+      "retrieved": "26 Nov 2026",
+      "disclaimer": "Dates come from Google's Search Status Dashboard and Search Central as checked on 26 November 2026. The 15 December start is my estimate from the CMA's notice period, not a date Google has given. The shop in the worked example is hypothetical."
+    },
+    {
       "slug": "exposed-llm-api-keys",
       "status": "live",
       "date": "2026-11-24",

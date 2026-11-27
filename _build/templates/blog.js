@@ -116,6 +116,40 @@
     ids.forEach(function(id){$(id).addEventListener('input',run)}); run();
   });
 
+  // core update window planner
+  d.querySelectorAll('[data-cuwin]').forEach(function(cw){
+    var $=function(id){return cw.querySelector('#'+id)}, ids=['cw-ns','cw-ne','cw-ds','cw-ly','cw-a0','cw-a1','cw-b0','cw-b1'];
+    var DAY=864e5, LYDEC=Date.UTC(2025,11,11), WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    function dt(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?Date.UTC(+m[1],+m[2]-1,+m[3]):NaN}
+    function fd(t){var x=new Date(t);return WD[x.getUTCDay()]+' '+x.getUTCDate()+' '+MO[x.getUTCMonth()]+' '+x.getUTCFullYear()}
+    function rg(a,b){var x=new Date(a),y=new Date(b);return x.getUTCDate()+' '+MO[x.getUTCMonth()]+(x.getUTCFullYear()!==y.getUTCFullYear()?' '+x.getUTCFullYear():'')+' to '+y.getUTCDate()+' '+MO[y.getUTCMonth()]+' '+y.getUTCFullYear()}
+    function pct(v){return (v>=0?'+':'−')+Math.abs(v*100).toFixed(1)+'%'}
+    function run(){
+      var ns=dt($('cw-ns').value), ne=dt($('cw-ne').value), ds=dt($('cw-ds').value), ly=$('cw-ly').value==='1', vd=$('cw-verdict');
+      cw.querySelectorAll('.cw-lyrow').forEach(function(r){r.style.display=ly?'':'none'});
+      if(isNaN(ns)||isNaN(ne)||isNaN(ds)||ne<ns||ds<=ne){$('cw-out').textContent='Check dates';['cw-post','cw-pre','cw-lpost','cw-lpre','cw-clean','cw-adj'].forEach(function(i){$(i).textContent='–'});vd.className='verdict';vd.textContent='The November update must start before it completes, and December must start after November completes.';return}
+      var start=ne+DAY, end=ds-DAY;
+      if(ly){end=Math.min(end,LYDEC+364*DAY-DAY)}
+      var clean=Math.round((end-start)/DAY)+1, w=Math.max(0,Math.min(2,Math.floor(clean/7)));
+      $('cw-clean').textContent=clean>0?clean+' days':'none';
+      if(w===0){$('cw-out').textContent='Too short';['cw-post','cw-pre','cw-lpost','cw-lpre','cw-adj'].forEach(function(i){$(i).textContent='–'});vd.className='verdict warn';vd.textContent='Fewer than 7 clean days. Don’t read November on its own: wait for December to finish and measure both updates together against the weeks before '+fd(ns)+'.';return}
+      var n=7*w, pe=start+(n-1)*DAY, be=ns-DAY, bs=be-(n-1)*DAY, sh=364*DAY;
+      $('cw-out').textContent=n+' days';
+      $('cw-post').textContent=rg(start,pe); $('cw-pre').textContent=rg(bs,be);
+      $('cw-lpost').textContent=rg(start-sh,pe-sh); $('cw-lpre').textContent=rg(bs-sh,be-sh);
+      var a0=parseFloat($('cw-a0').value)||0,a1=parseFloat($('cw-a1').value)||0,b0=parseFloat($('cw-b0').value)||0,b1=parseFloat($('cw-b1').value)||0;
+      if(a0<=0||(ly&&(b0<=0||b1<=0))){$('cw-adj').textContent='enter clicks';vd.className='verdict';vd.textContent='Pull total clicks for each window above from Search Console, Performance, then enter them.';return}
+      var adj=ly?(a1/a0)/(b1/b0)-1:a1/a0-1;
+      $('cw-adj').textContent=pct(adj)+(ly?' adjusted':' raw');
+      var pre=n===7?'One clean week only, so treat the reading with care. ':'';
+      if(!ly){vd.className='verdict';vd.textContent=pre+'No seasonal correction: holiday traffic is in this number. Treat any late-November gain as seasonal until January data agrees.'}
+      else if(adj<-0.10){vd.className='verdict warn';vd.textContent=pre+'A real drop of '+pct(adj)+' after the season is taken out. Run the ranking drop triage on these windows and ship fixes before '+fd(ds)+'.'}
+      else if(adj>0.10){vd.className='verdict';vd.textContent=pre+'A real gain of '+pct(adj)+'. Note which pages gained and leave them alone through December’s rollout.'}
+      else{vd.className='verdict';vd.textContent=pre+'Inside ±10%: noise. Change nothing, and freeze ranking pages once December’s rollout starts.'}
+    }
+    ids.forEach(function(id){$(id).addEventListener('input',run);$(id).addEventListener('change',run)}); run();
+  });
+
   // core update seasonal check
   d.querySelectorAll('[data-seasonal]').forEach(function(se){
     var $=function(id){return se.querySelector('#'+id)}, ids=['se-a0','se-a1','se-b0','se-b1'];
