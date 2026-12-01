@@ -1,6 +1,117 @@
 {
   "posts": [
     {
+      "slug": "ai-api-price-changes",
+      "status": "live",
+      "date": "2026-12-01",
+      "title": "AI API price changes and retirements: the December 2026 check",
+      "title_html": "AI API price changes and retirements: <span class=\"grad\">the December 2026 check.</span>",
+      "dek": "Anthropic retired Claude Sonnet 4.5 on 30 November and OpenAI's GPT-5.6 Sol promotion reached its end date. A 20-minute check for any team running AI features, and what a price change does to your bill.",
+      "excerpt": "A model retirement breaks your app; a price change grows your bill. The 20-minute check, three worked examples and a cost calculator.",
+      "pillar": "ai",
+      "read": 7,
+      "keyword": "AI API price changes",
+      "keywords": [
+        "AI model retirement",
+        "Claude Sonnet 4.5 retirement",
+        "GPT-5.6 Sol promotional pricing",
+        "LLM API cost calculator",
+        "AI model deprecation checklist",
+        "input vs output token pricing"
+      ],
+      "seo_title": "AI API Price Changes: The December 2026 Check for AI Apps",
+      "meta": "Claude Sonnet 4.5 is retired and GPT-5.6 Sol's promo price has ended. A 20-minute check for AI API price changes, worked examples and a cost calculator.",
+      "toc": [
+        [
+          "what-changed",
+          "What changed"
+        ],
+        [
+          "two-failures",
+          "Two ways it fails"
+        ],
+        [
+          "the-check",
+          "The 20-minute check"
+        ],
+        [
+          "worked-example",
+          "Worked example: three apps"
+        ],
+        [
+          "routine",
+          "Make it monthly"
+        ],
+        [
+          "faq",
+          "FAQ"
+        ]
+      ],
+      "components": [
+        "aicost"
+      ],
+      "faq": [
+        [
+          "What happens when an AI model is retired?",
+          "Requests to it stop working. Anthropic's documentation says requests to a retired model fail, and the Claude API returns a 404 not_found_error. Retirement covers the model's undated alias too, so an app has to switch to a supported model ID, ideally before the retirement date."
+        ],
+        [
+          "How much notice do AI providers give before retiring a model?",
+          "Anthropic gives at least 60 days' notice for publicly released models; Sonnet 4.5 was deprecated on 30 September 2026 and retired on 30 November. Google's deprecation table lists the earliest possible shutdown date for each Gemini model. Preview models usually get the shortest runway."
+        ],
+        [
+          "Did the GPT-5.6 Sol price go up on 1 December 2026?",
+          "OpenAI's pricing page listed GPT-5.6 Sol's promotional price of $4 input and $20 output per million tokens as available until 30 November 2026. Before the August promotion it was $5 and $30. Check the pricing page for the price that applies to you now."
+        ],
+        [
+          "Should I use model aliases or dated model IDs?",
+          "Use dated model IDs in production, so the model doesn't change under you, and keep a list of them with their retirement dates. Aliases don't avoid retirements: Anthropic's retirement of Sonnet 4.5 included the claude-sonnet-4-5 alias."
+        ]
+      ],
+      "cta": {
+        "eyebrow": "Running AI features in production?",
+        "heading": "Find out what breaks or costs more before your customers do.",
+        "body": "I audit and build AI pipelines and agents for small teams: model inventories, fallbacks, cost forecasts and spending limits, built in from the start.",
+        "bullets": [
+          "An inventory of every model your product and automations call, with retirement dates",
+          "A cost forecast per feature at current list prices, and where a cheaper model fits",
+          "Fixed price, agreed before any work starts. NDA available."
+        ],
+        "secondary": [
+          "See Project Scribe",
+          "/#work"
+        ]
+      },
+      "sources": [
+        [
+          "Anthropic: Model deprecations (Claude Platform docs)",
+          "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+        ],
+        [
+          "OpenAI: API pricing",
+          "https://developers.openai.com/api/docs/pricing?no_head=1"
+        ],
+        [
+          "OpenAI: GPT-5.6 Sol model page",
+          "https://developers.openai.com/api/docs/models/GPT-5.6"
+        ],
+        [
+          "OpenAI Developer Community: 20% price reduction for GPT-5.6 Sol (21 Aug 2026)",
+          "https://community.openai.com/t/20-price-reduction-for-gpt-5-6-sol-api-codex-credits-and-chatgpt-work/1391726"
+        ],
+        [
+          "Google: Gemini API deprecations",
+          "https://ai.google.dev/gemini-api/docs/deprecations?hl=en"
+        ],
+        [
+          "MIXED News: Anthropic deprecates Claude Sonnet 4.5 with 61 days' notice (1 Oct 2026)",
+          "https://mixed-news.com/en/anthropic-deprecates-claude-sonnet-4-5-61-days-notice/"
+        ]
+      ],
+      "retrieved": "30 Nov 2026",
+      "disclaimer": "Model dates and prices come from each provider's documentation as checked on 30 November 2026 and can change. The three apps in the worked example are hypothetical."
+    },
+    {
       "slug": "december-2026-core-update",
       "status": "live",
       "date": "2026-11-27",

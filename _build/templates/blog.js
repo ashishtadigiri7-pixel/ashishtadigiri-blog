@@ -116,6 +116,25 @@
     ids.forEach(function(id){$(id).addEventListener('input',run)}); run();
   });
 
+  // AI price change calculator
+  d.querySelectorAll('[data-aicost]').forEach(function(ac){
+    var $=function(id){return ac.querySelector('#'+id)}, ids=['ac-in','ac-out','ac-pi0','ac-po0','ac-pi1','ac-po1'];
+    function n(id){var v=parseFloat($(id).value);return isNaN(v)||v<0?0:v}
+    function usd(v){return (v<0?'−':'')+'$'+Math.abs(v).toLocaleString('en-GB',{maximumFractionDigits:0})}
+    function run(){
+      var i=n('ac-in'),o=n('ac-out'),c0=i*n('ac-pi0')+o*n('ac-po0'),c1=i*n('ac-pi1')+o*n('ac-po1'),vd=$('ac-verdict');
+      $('ac-c0').textContent=usd(c0);$('ac-c1').textContent=usd(c1);$('ac-d').textContent=(c1>=c0?'+':'')+usd(c1-c0);$('ac-y').textContent=(c1>=c0?'+':'')+usd((c1-c0)*12);
+      $('ac-os').textContent=c1>0?Math.round(o*n('ac-po1')/c1*100)+'%':'–';
+      if(c0<=0){$('ac-out-v').textContent='–';vd.className='verdict';vd.textContent='Enter your monthly tokens and current prices.';return}
+      var ch=c1/c0-1;$('ac-out-v').textContent=(ch>=0?'+':'−')+Math.abs(ch*100).toFixed(1)+'%';
+      if(ch>0.25){vd.className='verdict warn';vd.textContent='More than 25%: re-forecast this feature’s cost per customer and check that your price still covers it.'}
+      else if(ch>0.10){vd.className='verdict warn';vd.textContent='10% to 25%: move simple tasks to a cheaper model and cut repeated context with caching.'}
+      else if(ch>=-0.10){vd.className='verdict';vd.textContent='Within 10%: absorb it and note it in your monthly review.'}
+      else{vd.className='verdict';vd.textContent='A saving of more than 10%. Test the new price or model on real requests before you switch everything.'}
+    }
+    ids.forEach(function(id){$(id).addEventListener('input',run)}); run();
+  });
+
   // core update window planner
   d.querySelectorAll('[data-cuwin]').forEach(function(cw){
     var $=function(id){return cw.querySelector('#'+id)}, ids=['cw-ns','cw-ne','cw-ds','cw-ly','cw-a0','cw-a1','cw-b0','cw-b1'];

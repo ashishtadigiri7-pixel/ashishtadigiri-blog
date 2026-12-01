@@ -346,3 +346,6 @@ table.pl td{padding:8px}
 [data-cuwin] .row2 .field label{min-height:2.6em;display:flex;align-items:flex-end}
 [data-cuwin] .lines li span{flex:none}
 @media (max-width:480px){[data-cuwin] .row2{grid-template-columns:minmax(0,1fr)}[data-cuwin] .row2 .field label{min-height:0}}
+[data-aicost] .row2 .field{min-width:0}
+[data-aicost] .row2 .field label{min-height:2.6em;display:flex;align-items:flex-end}
+@media (max-width:480px){[data-aicost] .row2{grid-template-columns:minmax(0,1fr)}[data-aicost] .row2 .field label{min-height:0}}

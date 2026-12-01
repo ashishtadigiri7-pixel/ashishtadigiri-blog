@@ -426,6 +426,27 @@ def aiexpose_component():
 </div>
 <p class="note">Based on what Amazon's threat intelligence team reported ARTEX agents looking for (13 November 2026). The cap is 30 days of normal spend. Runs in your browser; nothing you tick or enter leaves the page.</p>"""
 
+def aicost_component():
+    return """<div class="calc" data-aicost>
+<div class="calc-head"><span class="lbl">AI price change calculator</span></div>
+<div class="calc-body">
+<div class="inputs">
+<div class="row2"><div class="field"><label for="ac-in">Input tokens a month (millions)</label><input id="ac-in" type="number" inputmode="decimal" min="0" step="1" value="200"></div>
+<div class="field"><label for="ac-out">Output tokens a month (millions)</label><input id="ac-out" type="number" inputmode="decimal" min="0" step="1" value="40"></div></div>
+<div class="row2"><div class="field"><label for="ac-pi0">Current input price ($ per million)</label><input id="ac-pi0" type="number" inputmode="decimal" min="0" step="0.05" value="4"></div>
+<div class="field"><label for="ac-po0">Current output price ($ per million)</label><input id="ac-po0" type="number" inputmode="decimal" min="0" step="0.05" value="20"></div></div>
+<div class="row2"><div class="field"><label for="ac-pi1">New input price ($ per million)</label><input id="ac-pi1" type="number" inputmode="decimal" min="0" step="0.05" value="5"></div>
+<div class="field"><label for="ac-po1">New output price ($ per million)</label><input id="ac-po1" type="number" inputmode="decimal" min="0" step="0.05" value="30"></div></div>
+</div>
+<div class="out" aria-live="polite">
+<span class="lbl">Monthly cost change</span>
+<div class="big"><span class="v" id="ac-out-v">+37.5%</span></div>
+<ul class="lines"><li><span>Now</span> <b id="ac-c0"></b></li><li><span>After the change</span> <b id="ac-c1"></b></li><li><span>Difference a month</span> <b id="ac-d"></b></li><li><span>Difference a year</span> <b id="ac-y"></b></li><li><span>Share of new bill from output</span> <b id="ac-os"></b></li></ul>
+<div class="verdict" id="ac-verdict"></div>
+</div></div>
+</div>
+<p class="note">Take token counts from your provider's usage dashboard for last month, and prices from its current pricing page. Ignores caching and batch discounts, so treat the result as a ceiling. Runs in your browser; nothing you enter leaves the page.</p>"""
+
 def cuwin_component():
     return """<div class="calc" data-cuwin>
 <div class="calc-head"><span class="lbl">Core update window planner</span></div>
@@ -470,6 +491,7 @@ def build_post(p):
     body = body.replace("{{TRIAGE}}", triage_component() if "triage" in p.get("components", []) else "")
     body = body.replace("{{AIEXPOSE}}", aiexpose_component() if "aiexpose" in p.get("components", []) else "")
     body = body.replace("{{CONSIST}}", consist_component() if "consist" in p.get("components", []) else "")
+    body = body.replace("{{AICOST}}", aicost_component() if "aicost" in p.get("components", []) else "")
     body = body.replace("{{CUWIN}}", cuwin_component() if "cuwin" in p.get("components", []) else "")
     body = body.replace("{{SEASONAL}}", seasonal_component() if "seasonal" in p.get("components", []) else "")
     body = body.replace("{{SPLIT}}", split_component() if "split" in p.get("components", []) else "")

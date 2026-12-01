@@ -1,0 +1,75 @@
+<p class="lede">On 30 November, Anthropic retired Claude Sonnet 4.5: any app still calling it now gets an error instead of an answer. A week earlier it gave 60 days' notice for Claude Opus 4.5. The same day Sonnet 4.5 went, OpenAI's promotional price on GPT-5.6 Sol reached its listed end date, and two weeks before that Google shut down five preview Gemini models. None of these needed a line of your code to change. One breaks a product outright. The other can raise your bill. This note turns this month's <strong>AI API price changes</strong> and retirements into a 20-minute check for any small team running AI features, with a worked cost example and a calculator that shows what a price change does to your monthly bill.</p>
+
+<div class="box">
+  <h4>Key takeaways</h4>
+  <ul>
+    <li>Two things can go wrong without you touching the code: a model you call is retired and requests fail, or a price changes and your bill moves.</li>
+    <li>Output tokens usually cost several times what input tokens cost, so a price change hits chat and writing features harder than search or classification.</li>
+    <li>Keep a list of every model ID you call, check it against each provider's deprecation page once a month, and put retirement dates in the calendar the day they are announced.</li>
+  </ul>
+</div>
+
+<h2 id="what-changed"><span class="no">01</span>What changed: AI model retirements and API price changes</h2>
+<div class="tablewrap">
+<table class="data">
+  <thead><tr><th>Provider</th><th>Change</th><th>Date</th><th>Effect if you do nothing</th></tr></thead>
+  <tbody>
+    <tr><td>Google</td><td>Five preview models shut down, including <span class="mono">gemini-2.5-flash-preview-tts</span> and <span class="mono">gemini-3.1-flash-live-preview</span></td><td>17 Nov 2026</td><td class="down">Requests fail</td></tr>
+    <tr><td>Anthropic</td><td><span class="mono">claude-opus-4-5-20251101</span> deprecated, retiring 22 Jan 2027; replacement <span class="mono">claude-opus-5-5</span></td><td>23 Nov 2026</td><td>Works until 22 Jan, then fails</td></tr>
+    <tr><td>Anthropic</td><td><span class="mono">claude-sonnet-4-5-20250929</span> retired; replacement <span class="mono">claude-sonnet-5-5</span></td><td>30 Nov 2026</td><td class="down">Requests fail</td></tr>
+    <tr><td>OpenAI</td><td>GPT-5.6 Sol promotional pricing listed as available until this date</td><td>30 Nov 2026</td><td>Bill can rise to the pre-promotion price</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Anthropic's deprecation page says that after retirement, requests to the model fail, and the Claude API returns a 404 <span class="mono">not_found_error</span>. The retirement covers the undated aliases too (<span class="mono">claude-sonnet-4-5</span>, <span class="mono">claude-opus-4-5</span>), so using an alias doesn't protect you. Its policy is at least 60 days' notice for publicly released models. Those dates apply to Anthropic's own API and its managed cloud listings; Amazon Bedrock and Google-managed Vertex set their own schedules.</p>
+<p>On price, OpenAI cut GPT-5.6 Sol on 21 August from $5 to $4 per million input tokens and from $30 to $20 per million output tokens, announced as a three-month promotion. Its pricing page says the promotional pricing "is available until November 30, 2026". If the price goes back to where it was, output goes up by half and input by a quarter. As of 1 December, OpenAI's pricing page still carries the end-date note but shows no GPT-5.6 Sol price row, so confirm what you are being charged on your own usage dashboard.</p>
+
+<h2 id="two-failures"><span class="no">02</span>Two ways an AI feature fails without a code change</h2>
+<p><strong>The hard break.</strong> A model is retired and every request errors. If your chatbot, summariser or automation has no fallback, it stops working, and the first person to notice is usually a customer. This is the one with a fixed date, so it is the easier one to plan for.</p>
+<p><strong>The silent cost change.</strong> A promotion ends or a price list changes. Nothing breaks, the invoice just grows. How much depends on your mix of input and output tokens. Input is what you send: the prompt, the documents, the chat history. Output is what the model writes back, and it is priced higher. A feature that reads a lot and writes a little (search, tagging, routing) barely notices an output price rise. A feature that writes long answers (chat, drafting, reports) takes most of it.</p>
+
+<h2 id="the-check"><span class="no">03</span>The 20-minute AI API check</h2>
+<ol>
+  <li><strong>List every model ID you call (5 minutes).</strong> Search your code, config and environment files for model names. Then check no-code tools: n8n, Make and Zapier steps all name a model. Write down the exact ID, not "we use GPT".</li>
+  <li><strong>Match each one against the provider's deprecation page (5 minutes).</strong> Anthropic, OpenAI and Google each publish one. Mark anything retired, anything with a date, and anything listed as preview (preview models get the shortest runway).</li>
+  <li><strong>Price each one with your real usage (5 minutes).</strong> Take last month's input and output tokens from the provider's usage dashboard and multiply by the current list price, not the price you signed up at. The calculator below does it.</li>
+  <li><strong>Put the dates in the calendar (5 minutes).</strong> For every retirement date, book the switch at least two weeks earlier, so you have time to test the replacement on your own prompts.</li>
+</ol>
+
+<h2 id="worked-example"><span class="no">04</span>Worked example: the same price change, three apps</h2>
+<p>Three <strong>hypothetical</strong> apps on GPT-5.6 Sol. Each month's cost at the promotional price ($4 input, $20 output per million tokens) against the pre-promotion price ($5 and $30):</p>
+<div class="tablewrap">
+<table class="data">
+  <thead><tr><th>App</th><th class="num">Input / output (millions)</th><th class="num">Promo price</th><th class="num">Pre-promo price</th><th class="num">Change</th></tr></thead>
+  <tbody>
+    <tr><td>Document search</td><td class="num">400 / 10</td><td class="num">$1,800</td><td class="num">$2,300</td><td class="num down">+27.8%</td></tr>
+    <tr><td>Support assistant</td><td class="num">200 / 40</td><td class="num">$1,600</td><td class="num">$2,200</td><td class="num down">+37.5%</td></tr>
+    <tr><td>Report writer</td><td class="num">50 / 50</td><td class="num">$1,200</td><td class="num">$1,750</td><td class="num down">+45.8%</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Take the support assistant: 200 × $4 + 40 × $20 = $1,600. At the old prices, 200 × $5 + 40 × $30 = $2,200. That is $600 a month more, or $7,200 a year, for the same traffic. The report writer has the smallest bill but the biggest jump, because half its tokens are output.</p>
+<p>The same arithmetic works for a model switch. If a retired model forces you onto its replacement, price the replacement with your own token mix before you ship it, not after the first invoice.</p>
+
+<div class="box">
+  <h4>Decision rule</h4>
+  <ul>
+    <li><strong>A model you call is retired:</strong> switch today. Test the replacement on 20 real requests from your logs before you ship it.</li>
+    <li><strong>A model you call has a retirement date:</strong> book the switch at least two weeks before it, and add a fallback model so a failed request retries elsewhere instead of erroring.</li>
+    <li><strong>Monthly AI cost rises 10% or less:</strong> absorb it and note it.</li>
+    <li><strong>Rises 10% to 25%:</strong> move simple tasks (tagging, routing, short answers) to a cheaper model, and cut repeated context with prompt caching where your provider offers it.</li>
+    <li><strong>Rises more than 25%:</strong> re-forecast the feature's cost per customer and decide whether the price you charge still covers it.</li>
+  </ul>
+</div>
+
+<p>Run your own numbers. The calculator opens with the support assistant loaded:</p>
+
+{{AICOST}}
+
+<h2 id="routine"><span class="no">05</span>Make it a monthly habit, not a fire drill</h2>
+<p>Retirements come with notice and prices come with dates, so the whole problem is remembering to look. Put a 15-minute review in the calendar for the first working day of each month, and keep the model list from step 1 next to your other supplier contracts. Pair it with a spending alert and a hard cap at each provider, as in the <a href="{{SITE}}/blog/exposed-llm-api-keys/">30-minute exposed API key check</a>: the same alert that catches a stolen key catches a price rise in its first week. If agents call models on their own, the <a href="{{SITE}}/blog/ai-agent-permissions-microsoft-insider/">four permission tiers for AI agents</a> decide which of them may switch models or spend at all.</p>
+<p>This is the kind of plumbing I build into AI pipelines from day one, as in <a href="{{SITE}}/#work">Project Scribe</a>, which turns raw data into finished reports and invoices. If you want your AI features audited for retired models, cost and fallbacks, or built with them in place, that is the <a href="{{SITE}}/#services">AI agent and automation work</a> I take on.</p>
+
+{{FAQ}}
+
+{{CTA}}
