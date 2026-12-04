@@ -52,6 +52,10 @@ def fonts():
             '<link rel="preload" href="/assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>'
             "<style>" + ff + "</style>")
 
+GA_ID = "G-MC73MV3GN9"
+GA = "" if PREVIEW else ('<script async src="https://www.googletagmanager.com/gtag/js?id=' + GA_ID + '"></script>'
+    '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","' + GA_ID + '");</script>')
+
 def head(title, desc, url, og_img, extra="", og_title=None):
     og_title = og_title or title
     icons = "" if PREVIEW else '<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="alternate" type="application/rss+xml" title="Ashish Tadigiri · Lab notes" href="/blog/feed.xml">'
@@ -73,6 +77,7 @@ def head(title, desc, url, og_img, extra="", og_title=None):
 {icons}
 {fonts()}
 <style>{CSS}</style>
+{GA}
 {extra}'''
 
 def header(from_post=False):
