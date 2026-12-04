@@ -1192,6 +1192,109 @@
       ],
       "retrieved": "24 Oct 2026",
       "disclaimer": "This note summarises public guidance from Microsoft and OWASP as of 24 October 2026. It is general technical guidance, not legal or compliance advice. The invoicing agent is a hypothetical example."
+    },
+    {
+      "slug": "topstep-challenge-break-even",
+      "status": "live",
+      "date": "2026-12-04",
+      "title": "Topstep Challenge: the break-even pass rate before you pay",
+      "title_html": "Topstep Challenge: <span class=\"grad\">the break-even pass rate before you pay.</span>",
+      "dek": "Topstep now sells one-time-fee Challenges with a fixed payout. The share of rounds you must pass to cover the fee, for every size, with a calculator.",
+      "excerpt": "Pass two rounds and Topstep pays a fixed amount once. The break-even pass rate for each Challenge size, a coin-flip baseline and a calculator.",
+      "pillar": "prop",
+      "read": 7,
+      "keyword": "Topstep Challenge",
+      "keywords": [
+        "Topstep Challenge payout",
+        "Topstep Challenge worth it",
+        "prop firm break-even pass rate",
+        "Topstep $3K Challenge",
+        "Topstep Challenge calculator",
+        "prop firm evaluation expected value"
+      ],
+      "seo_title": "Topstep Challenge Break-Even: The Pass Rate You Need",
+      "meta": "Topstep Challenges now pay a fixed amount for a one-time fee. Find the break-even pass rate for each size, with worked examples and a free calculator.",
+      "toc": [
+        [
+          "what-changed",
+          "What the Challenge now is"
+        ],
+        [
+          "the-number",
+          "The break-even pass rate"
+        ],
+        [
+          "coin-flip",
+          "No edge baseline"
+        ],
+        [
+          "worked-example",
+          "Worked example"
+        ],
+        [
+          "your-rate",
+          "Get your pass rate"
+        ],
+        [
+          "faq",
+          "FAQ"
+        ]
+      ],
+      "components": [
+        "tschal"
+      ],
+      "faq": [
+        [
+          "Is the Topstep Challenge worth the fee?",
+          "It is worth it if your pass rate per round beats the break-even, which is the square root of the fee divided by the payout. For the $3K size that is 25.8%. A trader with no edge and no costs passes about 25% of rounds, so costs and slippage decide the result."
+        ],
+        [
+          "How does the Topstep Challenge payout work?",
+          "You pass the Challenge Round by reaching the profit target, activate the free Payout Round, and reach the target again. Topstep's terms say the payout is fixed and paid one time, with no profit split. The payout equals the profit target for that size."
+        ],
+        [
+          "Does the Topstep Challenge have a daily loss limit or consistency rule?",
+          "No. Topstep's Challenge terms say there is no Daily Loss Limit and no Consistency Target in either round. The only loss rule is a static Maximum Loss Limit that does not trail your profits, for example $1,000 on the $3K Challenge."
+        ],
+        [
+          "How do I estimate my pass rate for a Challenge?",
+          "Take at least 100 trades from a backtest with costs included, replay them in random order, and stop each run at the target or the loss limit. Repeat 1,000 times and divide passes by runs. Fewer runs give a number too noisy to act on."
+        ]
+      ],
+      "cta": {
+        "eyebrow": "Funded account or Challenge on the way?",
+        "heading": "Know your pass rate before you pay for the attempt.",
+        "body": "I build backtesting and risk tools for traders and prop firms: pass-rate simulations on your own trade list, position sizing from the distance to your loss limit, and rules a machine can run.",
+        "bullets": [
+          "A pass-rate simulation on your trade list, costs included, with 1,000+ runs",
+          "Position sizing tied to your loss limit, so one bad day can't end the account",
+          "Fixed price, agreed before any work starts. NDA available."
+        ],
+        "secondary": [
+          "See Project Quant Lab",
+          "/#work"
+        ]
+      },
+      "sources": [
+        [
+          "Topstep: Challenges terms and conditions (last updated 20 Nov 2026)",
+          "https://www.topstep.com/challenges-terms-and-conditions"
+        ],
+        [
+          "Topstep Help Center: Topstep Challenges",
+          "https://help.topstep.com/en/articles/18466040-topstep-challenges"
+        ],
+        [
+          "Topstep: Challenges",
+          "https://www.topstep.com/challenges"
+        ],
+        [
+          "Topstep Help Center: Topstep Labs",
+          "https://help.topstep.com/en/articles/15520357-topstep-labs"
+        ]
+      ],
+      "retrieved": "3 Dec 2026",
+      "disclaimer": "Educational only, not trading or financial advice. Topstep's fees, targets and rules come from its own pages as read on 3 December 2026 and can change; the three traders in the worked example are hypothetical, and no result is implied."
     }
   ],
   "planned": [

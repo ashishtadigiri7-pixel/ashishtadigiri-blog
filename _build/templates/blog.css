@@ -349,3 +349,6 @@ table.pl td{padding:8px}
 [data-aicost] .row2 .field{min-width:0}
 [data-aicost] .row2 .field label{min-height:2.6em;display:flex;align-items:flex-end}
 @media (max-width:480px){[data-aicost] .row2{grid-template-columns:minmax(0,1fr)}[data-aicost] .row2 .field label{min-height:0}}
+[data-tschal] .row2 .field{min-width:0}
+[data-tschal] .row2 .field label{min-height:2.6em;display:flex;align-items:flex-end}
+@media (max-width:480px){[data-tschal] .row2{grid-template-columns:minmax(0,1fr)}[data-tschal] .row2 .field label{min-height:0}}

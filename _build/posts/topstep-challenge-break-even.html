@@ -1,0 +1,93 @@
+<p class="lede">Topstep now sells Challenges for a one-time fee, from $49 to $599. You hit the profit target, hit it again in a free second round, and Topstep pays a fixed amount once. There is no profit split, no daily loss limit and no consistency rule. Whether a <strong>Topstep Challenge</strong> is worth its fee comes down to one number: the share of rounds you pass. This note works out the break-even pass rate for every size (about 26% for four of them, 31% for the smallest), the pass rate a coin-flip trader gets, and gives you a calculator to test your own.</p>
+
+<div class="box">
+  <h4>Key takeaways</h4>
+  <ul>
+    <li>The payout only arrives if you pass two rounds in a row, so the chance of getting paid is your per-round pass rate multiplied by itself. A 30% pass rate is a 9% chance of the payout.</li>
+    <li>Break-even per-round pass rate = the square root of (fee ÷ payout). For the $3K Challenge that is the square root of ($199 ÷ $3,000), or 25.8%.</li>
+    <li>A trader with no edge and no costs passes 25% of rounds on every size except the $500 one. The fees sit just above fair odds, so costs and slippage put an average trader below break-even.</li>
+  </ul>
+</div>
+
+<h2 id="what-changed"><span class="no">01</span>What the Topstep Challenge now is</h2>
+<p>Topstep's Challenge terms page, last updated on 20 November 2026, sets the rules. The fee is one-time, apart from the Starter Challenge, which includes two resets. A Challenge has two rounds of up to 90 days each. You pass the first by reaching the profit target, activate the Payout Round for free, and pass that by reaching the target again. Topstep says the payout is "fixed and paid 1 time", there is "no profit split", and there is "no Daily Loss Limit and no Consistency Target in either round". The only loss rule is a Maximum Loss Limit that is static: it does not trail your profits.</p>
+<p>Topstep's Challenges help article lists the five sizes. The profit target is also the payout.</p>
+<div class="tablewrap">
+<table class="data">
+  <thead><tr><th>Challenge</th><th class="num">Fee (one time)</th><th class="num">Target = payout</th><th class="num">Max loss (static)</th><th class="num">Max contracts</th></tr></thead>
+  <tbody>
+    <tr><td>$500</td><td class="num">$49</td><td class="num">$500</td><td class="num">$200</td><td class="num">1 mini / 10 micros</td></tr>
+    <tr><td>$1.5K</td><td class="num">$99</td><td class="num">$1,500</td><td class="num">$500</td><td class="num">2 minis / 20 micros</td></tr>
+    <tr><td>$3K</td><td class="num">$199</td><td class="num">$3,000</td><td class="num">$1,000</td><td class="num">5 minis / 50 micros</td></tr>
+    <tr><td>$6K</td><td class="num">$399</td><td class="num">$6,000</td><td class="num">$2,000</td><td class="num">10 minis / 100 micros</td></tr>
+    <tr><td>$9K</td><td class="num">$599</td><td class="num">$9,000</td><td class="num">$3,000</td><td class="num">15 minis / 150 micros</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Prices are the ones in the help article on 3 December 2026. Topstep's own Challenges page showed the $6K size at $149 when I read it, and its Labs offers carry other prices, so enter the price you see at checkout in the calculator below. Nothing in this note changes if the fee does: the method takes the fee as an input.</p>
+
+<h2 id="the-number"><span class="no">02</span>The one number: your break-even pass rate</h2>
+<p>You pay the fee once. You get the payout only if you pass round one and then round two. If your chance of passing a round is <em>p</em>, the chance of both is <em>p</em> × <em>p</em>. So:</p>
+<p><strong>Expected profit = p² × payout − fee.</strong> Set that to zero and the break-even is <strong>p = √(fee ÷ payout)</strong>.</p>
+<p>The $3K Challenge: $199 ÷ $3,000 = 0.0663. The square root is 0.2576. You need to pass 25.8% of rounds to come out level on the fee, over many attempts. At 30% per round the chance of a payout is 9%, and the expected profit is 0.09 × $3,000 − $199 = $71 per Challenge bought.</p>
+
+<h2 id="coin-flip"><span class="no">03</span>What a trader with no edge gets</h2>
+<p>You need a baseline to compare your pass rate against. A static loss limit gives one. If your account moves up and down by chance, with no edge and no costs, the chance of reaching the target before the loss limit is the loss limit ÷ (loss limit + target). For the $3K size that is $1,000 ÷ $4,000 = 25%.</p>
+<div class="tablewrap">
+<table class="data">
+  <thead><tr><th>Challenge</th><th class="num">Coin-flip pass rate per round</th><th class="num">Both rounds</th><th class="num">Break-even pass rate</th><th class="num">Expected profit at coin flip</th></tr></thead>
+  <tbody>
+    <tr><td>$500</td><td class="num">28.6%</td><td class="num">8.2%</td><td class="num">31.3%</td><td class="num down">−$8.18</td></tr>
+    <tr><td>$1.5K</td><td class="num">25.0%</td><td class="num">6.25%</td><td class="num">25.7%</td><td class="num down">−$5.25</td></tr>
+    <tr><td>$3K</td><td class="num">25.0%</td><td class="num">6.25%</td><td class="num">25.8%</td><td class="num down">−$11.50</td></tr>
+    <tr><td>$6K</td><td class="num">25.0%</td><td class="num">6.25%</td><td class="num">25.8%</td><td class="num down">−$24.00</td></tr>
+    <tr><td>$9K</td><td class="num">25.0%</td><td class="num">6.25%</td><td class="num">25.8%</td><td class="num down">−$36.50</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Two things follow. First, the fees are priced close to fair odds: a trader with no edge is a little short of break-even before costs. So commissions and slippage decide the outcome, and the model's 25% is a ceiling. The 90-day limit, the contract caps and the news limits Topstep sets for each size all push a real pass rate lower. Second, the $500 size is the worst value in the table. It needs 31.3% against a coin-flip 28.6%, a gap of 2.7 points, where the other sizes need under 1 point.</p>
+
+<h2 id="worked-example"><span class="no">04</span>Worked example: three traders on the $3K Challenge</h2>
+<p>Three <strong>hypothetical</strong> traders each buy the $3K Challenge at $199 with a $3,000 payout.</p>
+<div class="tablewrap">
+<table class="data">
+  <thead><tr><th>Trader</th><th class="num">Pass rate per round</th><th class="num">Chance of payout</th><th class="num">Expected profit per Challenge</th></tr></thead>
+  <tbody>
+    <tr><td>Costs eat the edge</td><td class="num">20%</td><td class="num">4%</td><td class="num down">−$79.00</td></tr>
+    <tr><td>No edge, no costs</td><td class="num">25%</td><td class="num">6.25%</td><td class="num down">−$11.50</td></tr>
+    <tr><td>Real edge</td><td class="num">35%</td><td class="num">12.25%</td><td class="num up">+$168.50</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The third trader's number comes with a warning. Say they ran 40 simulated rounds and passed 14, which is 35%. With 40 rounds the 95% range on that figure is about 20% to 50%, and the break-even of 25.8% sits inside it. They can't tell yet whether they have an edge. At 1,000 rounds the range narrows to about 32% to 38%, and the answer is clear. Real attempts are too slow to get there, so the count has to come from simulation.</p>
+
+<div class="box">
+  <h4>Decision rule</h4>
+  <ul>
+    <li><strong>Fewer than 1,000 simulated rounds, or fewer than 30 real ones:</strong> don't trust your pass rate. Get the count up first.</li>
+    <li><strong>Pass rate at least 10 points above break-even</strong> (36% or more on the $3K size): the fee is worth paying. Buy one.</li>
+    <li><strong>Between break-even and 10 points above:</strong> marginal. The result is inside your measuring error, so pick the size with the lowest fee that suits your strategy's contract needs.</li>
+    <li><strong>Below break-even:</strong> skip it. Fix costs, sizing or the strategy first, then measure again.</li>
+    <li><strong>Use the fee at checkout,</strong> not the list price.</li>
+  </ul>
+</div>
+
+<p>Test your own numbers. The calculator opens on the $3K Challenge with a 30% pass rate:</p>
+
+{{TSCHAL}}
+
+<h2 id="your-rate"><span class="no">05</span>How to get your per-round pass rate</h2>
+<ol>
+  <li><strong>Start with a trade list that includes costs.</strong> Take at least 100 trades from a backtest that passed the <a href="{{SITE}}/blog/backtest-checklist/">7 checks before trusting a backtest</a>, with commission and slippage taken off each trade. Don't use a list with the costs left out.</li>
+  <li><strong>Replay it in random order.</strong> Draw trades from the list at random, add them to a running balance that starts at $0, and stop when the balance reaches the target or falls to minus the Maximum Loss Limit. Count a pass if it reached the target.</li>
+  <li><strong>Cap the run at the Challenge's own limits.</strong> Use the contract size you could really trade at that size and stop the run after 90 days of trades.</li>
+  <li><strong>Repeat 1,000 times</strong> and divide passes by runs. That is your per-round pass rate. Put it in the calculator.</li>
+</ol>
+<p>Prop firms change their terms often, as the <a href="{{SITE}}/blog/blusky-consistency-rule/">BluSky consistency rule</a> showed. Redo the break-even whenever the fee, target or loss limit changes.</p>
+
+<h2 id="help"><span class="no">06</span>If you want the number built for you</h2>
+<p>Turning a trader's idea into rules, then testing it on data the strategy has not seen, is the work behind <a href="{{SITE}}/#work">Project Quant Lab</a>, and the sizing and risk maths behind <a href="{{SITE}}/#work">Project Vault</a>. If you want a pass-rate simulation built on your own trade list, or a risk tool for your funded accounts, that is the <a href="{{SITE}}/#services">trading systems work</a> I take on.</p>
+
+{{FAQ}}
+
+{{CTA}}

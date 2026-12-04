@@ -452,6 +452,26 @@ def aicost_component():
 </div>
 <p class="note">Take token counts from your provider's usage dashboard for last month, and prices from its current pricing page. Ignores caching and batch discounts, so treat the result as a ceiling. Runs in your browser; nothing you enter leaves the page.</p>"""
 
+def tschal_component():
+    return """<div class="calc" data-tschal>
+<div class="calc-head"><span class="lbl">Challenge break-even calculator</span></div>
+<div class="calc-body">
+<div class="inputs">
+<div class="row2"><div class="field"><label for="ts-sz">Challenge size</label><select id="ts-sz"><option value="500">$500</option><option value="1500">$1.5K</option><option value="3000" selected>$3K</option><option value="6000">$6K</option><option value="9000">$9K</option><option value="x">Custom</option></select></div>
+<div class="field"><label for="ts-fee">Fee you pay ($)</label><input id="ts-fee" type="number" inputmode="decimal" min="0" step="1" value="199"></div></div>
+<div class="row2"><div class="field"><label for="ts-t">Profit target = payout ($)</label><input id="ts-t" type="number" inputmode="decimal" min="0" step="100" value="3000"></div>
+<div class="field"><label for="ts-l">Maximum loss limit ($)</label><input id="ts-l" type="number" inputmode="decimal" min="0" step="50" value="1000"></div></div>
+<div class="row2"><div class="field"><label for="ts-p">Your pass rate per round (%)</label><input id="ts-p" type="number" inputmode="decimal" min="0" max="100" step="1" value="30"></div></div>
+</div>
+<div class="out" aria-live="polite">
+<span class="lbl">Expected profit per Challenge</span>
+<div class="big"><span class="v" id="ts-out-v">+$71</span></div>
+<ul class="lines"><li><span>Break-even pass rate</span> <b id="ts-be"></b></li><li><span>Coin-flip pass rate</span> <b id="ts-cf"></b></li><li><span>Chance of the payout</span> <b id="ts-pp"></b></li><li><span>Expected profit at coin flip</span> <b id="ts-ev0"></b></li></ul>
+<div class="verdict" id="ts-verdict"></div>
+</div></div>
+</div>
+<p class="note">Sizes, fees, targets and loss limits are from Topstep's Challenges help article as read on 3 December 2026; change any field to match what you see at checkout. The coin-flip rate ignores costs, the 90-day limit and contract caps, so treat it as a ceiling. Runs in your browser; nothing you enter leaves the page.</p>"""
+
 def cuwin_component():
     return """<div class="calc" data-cuwin>
 <div class="calc-head"><span class="lbl">Core update window planner</span></div>
@@ -497,6 +517,7 @@ def build_post(p):
     body = body.replace("{{AIEXPOSE}}", aiexpose_component() if "aiexpose" in p.get("components", []) else "")
     body = body.replace("{{CONSIST}}", consist_component() if "consist" in p.get("components", []) else "")
     body = body.replace("{{AICOST}}", aicost_component() if "aicost" in p.get("components", []) else "")
+    body = body.replace("{{TSCHAL}}", tschal_component() if "tschal" in p.get("components", []) else "")
     body = body.replace("{{CUWIN}}", cuwin_component() if "cuwin" in p.get("components", []) else "")
     body = body.replace("{{SEASONAL}}", seasonal_component() if "seasonal" in p.get("components", []) else "")
     body = body.replace("{{SPLIT}}", split_component() if "split" in p.get("components", []) else "")

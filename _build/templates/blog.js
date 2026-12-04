@@ -135,6 +135,28 @@
     ids.forEach(function(id){$(id).addEventListener('input',run)}); run();
   });
 
+  // Topstep Challenge break-even calculator
+  d.querySelectorAll('[data-tschal]').forEach(function(ts){
+    var $=function(id){return ts.querySelector('#'+id)}, ids=['ts-fee','ts-t','ts-l','ts-p'];
+    var P={'500':[49,500,200],'1500':[99,1500,500],'3000':[199,3000,1000],'6000':[399,6000,2000],'9000':[599,9000,3000]};
+    function n(id){var v=parseFloat($(id).value);return isNaN(v)||v<0?0:v}
+    function usd(v){return (v<0?'\u2212':'')+'$'+Math.abs(v).toLocaleString('en-GB',{maximumFractionDigits:2,minimumFractionDigits:Math.abs(v)<1000&&v%1!==0?2:0})}
+    function sgn(v){return (v>=0?'+':'')+usd(v)}
+    function run(){
+      var f=n('ts-fee'),t=n('ts-t'),l=n('ts-l'),p=Math.min(100,n('ts-p'))/100,vd=$('ts-verdict');
+      if(f<=0||t<=0||l<=0){$('ts-out-v').textContent='\u2013';['ts-be','ts-cf','ts-pp','ts-ev0'].forEach(function(i){$(i).textContent='\u2013'});vd.className='verdict';vd.textContent='Enter the fee, target and loss limit for the Challenge you are looking at.';return}
+      var be=Math.sqrt(f/t),cf=l/(l+t),ev=p*p*t-f,ev0=cf*cf*t-f;
+      $('ts-out-v').textContent=sgn(ev);
+      $('ts-be').textContent=(be*100).toFixed(1)+'%';$('ts-cf').textContent=(cf*100).toFixed(1)+'%';
+      $('ts-pp').textContent=(p*p*100).toFixed(1)+'%';$('ts-ev0').textContent=sgn(ev0);
+      if(p>=be+0.10){vd.className='verdict';vd.textContent='At least 10 points above break-even ('+(be*100).toFixed(1)+'%). The fee is worth paying, if the rate comes from 1,000+ simulated rounds with costs included.'}
+      else if(p>=be){vd.className='verdict warn';vd.textContent='Above break-even but inside the measuring error. Pick the lowest fee that fits your contract needs, and raise the number of simulated rounds before you buy.'}
+      else{vd.className='verdict warn';vd.textContent='Below break-even ('+(be*100).toFixed(1)+'%). Skip it: improve costs, sizing or the strategy, then measure again.'}
+    }
+    $('ts-sz').addEventListener('change',function(){var v=P[this.value];if(v){$('ts-fee').value=v[0];$('ts-t').value=v[1];$('ts-l').value=v[2]}run()});
+    ids.forEach(function(id){$(id).addEventListener('input',function(){if(id!=='ts-p')$('ts-sz').value='x';run()})}); run();
+  });
+
   // core update window planner
   d.querySelectorAll('[data-cuwin]').forEach(function(cw){
     var $=function(id){return cw.querySelector('#'+id)}, ids=['cw-ns','cw-ne','cw-ds','cw-ly','cw-a0','cw-a1','cw-b0','cw-b1'];
