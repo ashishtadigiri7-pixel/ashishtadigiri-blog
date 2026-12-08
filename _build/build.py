@@ -472,6 +472,28 @@ def tschal_component():
 </div>
 <p class="note">Sizes, fees, targets and loss limits are from Topstep's Challenges help article as read on 3 December 2026; change any field to match what you see at checkout. The coin-flip rate ignores costs, the 90-day limit and contract caps, so treat it as a ceiling. Runs in your browser; nothing you enter leaves the page.</p>"""
 
+def defer_component():
+    return """<div class="calc" data-defer>
+<div class="calc-head"><span class="lbl">Deferred tier planner</span></div>
+<div class="calc-body">
+<div class="inputs">
+<div class="row2"><div class="field"><label for="df-jobs">Jobs per month</label><input id="df-jobs" type="number" inputmode="numeric" min="0" step="100" value="5000"></div>
+<div class="field"><label for="df-turns">Turns per job</label><input id="df-turns" type="number" inputmode="numeric" min="1" step="1" value="8"></div></div>
+<div class="row2"><div class="field"><label for="df-in">Input tokens per turn (thousands)</label><input id="df-in" type="number" inputmode="decimal" min="0" step="1" value="30"></div>
+<div class="field"><label for="df-out">Output tokens per turn (thousands)</label><input id="df-out" type="number" inputmode="decimal" min="0" step="0.5" value="2"></div></div>
+<div class="row2"><div class="field"><label for="df-pi">Standard input price ($ per million)</label><input id="df-pi" type="number" inputmode="decimal" min="0" step="0.05" value="1.5"></div>
+<div class="field"><label for="df-po">Standard output price ($ per million)</label><input id="df-po" type="number" inputmode="decimal" min="0" step="0.05" value="9"></div></div>
+<div class="row2"><div class="field"><label for="df-share">Share of jobs that can wait (%)</label><input id="df-share" type="number" inputmode="decimal" min="0" max="100" step="5" value="80"></div></div>
+</div>
+<div class="out" aria-live="polite">
+<span class="lbl">Saving per month</span>
+<div class="big"><span class="v" id="df-out-v">$1,008</span></div>
+<ul class="lines"><li><span>Bill on Standard</span> <b id="df-std"></b></li><li><span>Bill with Deferred</span> <b id="df-new"></b></li><li><span>Saving per year</span> <b id="df-yr"></b></li><li><span>Chance a job is back within 24 hours</span> <b id="df-ot"></b></li><li><span>Worst case if every turn is slow</span> <b id="df-days"></b></li></ul>
+<div class="verdict" id="df-verdict"></div>
+</div></div>
+</div>
+<p class="note">Defaults are the hypothetical research agent in the worked example, priced at Gemini 3.5 Flash's Standard rates on Google's pricing page as read on 7 December 2026. Deferred is taken as 50% of Standard, as Google's Deferred tier page states. The on-time chance is 0.95 to the power of the number of turns, which assumes turns miss independently and treats Google's 95% target as a probability. Change the prices to match your model and invoice. Runs in your browser; nothing you enter leaves the page.</p>"""
+
 def cuwin_component():
     return """<div class="calc" data-cuwin>
 <div class="calc-head"><span class="lbl">Core update window planner</span></div>
@@ -517,6 +539,7 @@ def build_post(p):
     body = body.replace("{{AIEXPOSE}}", aiexpose_component() if "aiexpose" in p.get("components", []) else "")
     body = body.replace("{{CONSIST}}", consist_component() if "consist" in p.get("components", []) else "")
     body = body.replace("{{AICOST}}", aicost_component() if "aicost" in p.get("components", []) else "")
+    body = body.replace("{{DEFER}}", defer_component() if "defer" in p.get("components", []) else "")
     body = body.replace("{{TSCHAL}}", tschal_component() if "tschal" in p.get("components", []) else "")
     body = body.replace("{{CUWIN}}", cuwin_component() if "cuwin" in p.get("components", []) else "")
     body = body.replace("{{SEASONAL}}", seasonal_component() if "seasonal" in p.get("components", []) else "")

@@ -135,6 +135,26 @@
     ids.forEach(function(id){$(id).addEventListener('input',run)}); run();
   });
 
+  // Gemini deferred tier planner
+  d.querySelectorAll('[data-defer]').forEach(function(df){
+    var $=function(id){return df.querySelector('#'+id)}, ids=['df-jobs','df-turns','df-in','df-out','df-pi','df-po','df-share'];
+    function n(id){var v=parseFloat($(id).value);return isNaN(v)||v<0?0:v}
+    function usd(v){return '$'+Math.round(v).toLocaleString('en-GB')}
+    function run(){
+      var jobs=n('df-jobs'),turns=Math.max(1,Math.round(n('df-turns'))),ti=n('df-in')*1000,to=n('df-out')*1000,pi=n('df-pi'),po=n('df-po'),sh=Math.min(100,n('df-share'))/100,vd=$('df-verdict');
+      var perTurn=ti/1e6*pi+to/1e6*po, std=jobs*turns*perTurn, save=std*sh*0.5, ot=Math.pow(0.95,turns);
+      if(jobs<=0||perTurn<=0){$('df-out-v').textContent='\u2013';['df-std','df-new','df-yr','df-ot','df-days'].forEach(function(i){$(i).textContent='\u2013'});vd.className='verdict';vd.textContent='Enter jobs per month, tokens per turn and the prices on your invoice.';return}
+      $('df-out-v').textContent=usd(save);
+      $('df-std').textContent=usd(std);$('df-new').textContent=usd(std-save);$('df-yr').textContent=usd(save*12);
+      $('df-ot').textContent=(ot*100).toFixed(1)+'%';$('df-days').textContent=turns+(turns===1?' day':' days');
+      if(sh<=0){vd.className='verdict warn';vd.textContent='No jobs can wait, so nothing moves to Deferred. Keep everything on Standard.'}
+      else if(turns>10){vd.className='verdict warn';vd.textContent='Over 10 turns, only '+(ot*100).toFixed(0)+'% of jobs finish inside a day. Split the job into stages, or keep it on Standard.'}
+      else if(ot>=0.9){vd.className='verdict';vd.textContent='A good fit for an overnight job: about '+(ot*100).toFixed(0)+'% finish within 24 hours. Check the data rules before you switch.'}
+      else{vd.className='verdict';vd.textContent='Plan the deadline as up to '+turns+' days, not one: '+((1-ot)*100).toFixed(0)+'% of jobs will take longer than 24 hours. Worth it if the saving of '+usd(save)+' a month beats the cost of a late job.'}
+    }
+    ids.forEach(function(id){$(id).addEventListener('input',run)}); run();
+  });
+
   // Topstep Challenge break-even calculator
   d.querySelectorAll('[data-tschal]').forEach(function(ts){
     var $=function(id){return ts.querySelector('#'+id)}, ids=['ts-fee','ts-t','ts-l','ts-p'];

@@ -1295,6 +1295,101 @@
       ],
       "retrieved": "3 Dec 2026",
       "disclaimer": "Educational only, not trading or financial advice. Topstep's fees, targets and rules come from its own pages as read on 3 December 2026 and can change; the three traders in the worked example are hypothetical, and no result is implied."
+    },
+    {
+      "slug": "gemini-deferred-tier",
+      "status": "live",
+      "date": "2026-12-08",
+      "title": "Gemini deferred tier: 50% off agent turns, and the catch",
+      "title_html": "Gemini deferred tier: <span class=\"grad\">50% off agent turns, and the catch.</span>",
+      "dek": "Google now sells Gemini agent turns at half price if you can wait. The 24-hour target is per turn, so a long job waits longer. Which jobs to defer, with a calculator.",
+      "excerpt": "Half-price Gemini agent turns come with a per-turn 24-hour target. A worked example, a decision rule and a planner for your own jobs.",
+      "pillar": "ai",
+      "read": 7,
+      "keyword": "Gemini deferred tier",
+      "keywords": [
+        "Gemini API pricing",
+        "Gemini Interactions API",
+        "Gemini Flex vs Batch",
+        "AI agent cost",
+        "service_tier deferred",
+        "reduce LLM API cost"
+      ],
+      "seo_title": "Gemini Deferred Tier: 50% Off Agent Turns, With a Catch",
+      "meta": "Gemini's deferred tier takes 50% off agent turns, but its 24-hour target is per turn. Which jobs to defer, a worked example and a savings calculator.",
+      "toc": [
+        [
+          "what-changed",
+          "What the tier is"
+        ],
+        [
+          "the-catch",
+          "The per-turn catch"
+        ],
+        [
+          "worked-example",
+          "Worked example"
+        ],
+        [
+          "setup",
+          "Switching it on"
+        ],
+        [
+          "faq",
+          "FAQ"
+        ]
+      ],
+      "components": [
+        "defer"
+      ],
+      "faq": [
+        [
+          "What is the Gemini deferred tier?",
+          "It is a Google service tier that runs asynchronous, multi-turn Gemini calls for custom agents through the Interactions API at 50% of the Standard price. Each turn is queued in the background with a 24-hour target, and state is kept for 7 days."
+        ],
+        [
+          "How much does the Gemini deferred tier save?",
+          "Google's page says 50% off Standard rates for input, output and thinking tokens, stacking with contract and implicit context-caching discounts. On a job that costs $2,016 a month on Standard, Deferred costs $1,008, a saving of $1,008."
+        ],
+        [
+          "Is the deferred tier the same as Batch?",
+          "No. Batch takes a set of requests you submit together. Deferred queues each turn of a multi-turn agent run through the Interactions API and keeps the conversation state for 7 days, so an agent can continue where it left off."
+        ],
+        [
+          "Can I use the deferred tier with sensitive data?",
+          "Check first. Deferred requires store=true and the global endpoint, and Google lists no support for zero data retention, customer-managed encryption keys, data residency, DoD IL5 or ITAR. Keep regulated data on a tier that supports those controls."
+        ]
+      ],
+      "cta": {
+        "eyebrow": "Running AI agents on a monthly bill?",
+        "heading": "Work out which jobs can wait, and what the wait costs.",
+        "body": "I build and cost AI agents for small teams: which jobs run on which tier, deadlines you can trust, spending caps and fallbacks, built in from the start.",
+        "bullets": [
+          "A cost forecast per agent job, with the saving from slower tiers",
+          "Deadlines that account for queueing, plus fallbacks when a job is late",
+          "Fixed price, agreed before any work starts. NDA available."
+        ],
+        "secondary": [
+          "See Project Scribe",
+          "/#work"
+        ]
+      },
+      "sources": [
+        [
+          "Google Cloud: Use the Deferred tier (Gemini Enterprise Agent Platform; last updated 7 Dec 2026)",
+          "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deferred-tier"
+        ],
+        [
+          "Google AI for Developers: Gemini API pricing",
+          "https://ai.google.dev/gemini-api/docs/pricing"
+        ],
+        [
+          "Google AI for Developers: Gemini API optimization and inference",
+          "https://ai.google.dev/gemini-api/docs/optimization"
+        ]
+      ],
+      "retrieved": "7 Dec 2026",
+      "disclaimer": "Educational only, not financial or legal advice. Prices, tiers and limits come from Google's own pages as read on 7 December 2026 and can change; the research agent in the worked example is hypothetical, and the on-time chances assume each turn misses independently, which Google does not state."
     }
   ],
   "planned": [

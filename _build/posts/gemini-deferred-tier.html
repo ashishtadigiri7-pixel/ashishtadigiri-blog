@@ -1,0 +1,85 @@
+<p class="lede">Google now sells Gemini agent turns at half price if you can wait for them. Its Deferred tier takes 50% off the Standard rate for input, output and thinking tokens, and in return it aims to finish 95% of turns within 24 hours, with no credit-backed guarantee. The catch is in the word "turn". An agent job that takes eight turns does not get one 24-hour target, it gets eight. This note works out which jobs are worth moving to the <strong>Gemini deferred tier</strong>, what it saves on a worked example, and the chance that a long job comes back on time, with a calculator for your own numbers.</p>
+
+<div class="box">
+  <h4>Key takeaways</h4>
+  <ul>
+    <li>The Gemini deferred tier is 50% off Standard rates for agent turns that can wait. Google's target is 95% of turns within 24 hours, and it is a target, not a guarantee.</li>
+    <li>The target applies per turn, so a job of N turns finishes inside 24 hours with a chance of roughly 0.95<sup>N</sup>. Eight turns is 66%. Plan the deadline as N days, not one.</li>
+    <li>Deferred needs <span class="mono">store=true</span> and the global endpoint, and does not support zero data retention, customer-managed keys or data residency. Check that before the saving.</li>
+  </ul>
+</div>
+
+<h2 id="what-changed"><span class="no">01</span>What Google's Deferred tier is</h2>
+<p>Google's documentation for the Deferred tier, last updated on 7 December 2026, describes it as asynchronous, multi-turn Gemini calls for custom agents, run through the Interactions API. Each turn is queued for background execution within a 24-hour target, and Google aims to complete 95% of turns in that time. It states there is no credit-backed latency SLA. State is kept for 7 days.</p>
+<div class="tablewrap">
+<table class="data">
+  <thead><tr><th>Tier</th><th class="num">Price vs Standard</th><th>Wait</th><th>Fits</th></tr></thead>
+  <tbody>
+    <tr><td>Standard</td><td class="num">100%</td><td>Seconds to minutes</td><td>Anything a person is waiting on</td></tr>
+    <tr><td>Flex</td><td class="num">50%</td><td>Minutes, may be shed in busy periods</td><td>Short jobs that can retry</td></tr>
+    <tr><td>Batch</td><td class="num">50%</td><td>24-hour target</td><td>Large sets of requests submitted together</td></tr>
+    <tr><td>Deferred</td><td class="num">50%</td><td>24-hour target per turn</td><td>Multi-turn agent runs that keep state</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Flex and Batch are described on Google's optimisation guide; the Deferred row is from its Deferred tier page. On Google's pricing page, Gemini 3.5 Flash lists at $1.50 per million input tokens and $9.00 per million output tokens on Standard, and $0.75 and $4.50 on Batch and Flex. Deferred is priced at 50% of Standard, so the same $0.75 and $4.50 for that model. The Deferred page says the discount stacks with contract discounts and implicit context-caching discounts, and that there is no fallback to Standard rates.</p>
+
+<h2 id="the-catch"><span class="no">02</span>The catch: the 24 hours are per turn, not per job</h2>
+<p>An agent rarely finishes in one call. It reads, calls a tool, reads the result and goes again. In the Interactions API each of those is a separate turn, queued separately and billed separately. If each turn has a 95% chance of coming back within 24 hours, the chance that all N turns do is 0.95 multiplied by itself N times.</p>
+<div class="tablewrap">
+<table class="data">
+  <thead><tr><th class="num">Turns in the job</th><th class="num">Chance every turn is within 24 hours</th><th class="num">Plan the deadline for</th></tr></thead>
+  <tbody>
+    <tr><td class="num">1</td><td class="num">95.0%</td><td class="num">1 day</td></tr>
+    <tr><td class="num">2</td><td class="num">90.3%</td><td class="num">2 days</td></tr>
+    <tr><td class="num">4</td><td class="num">81.5%</td><td class="num">4 days</td></tr>
+    <tr><td class="num">8</td><td class="num">66.3%</td><td class="num">8 days</td></tr>
+    <tr><td class="num">12</td><td class="num">54.0%</td><td class="num">12 days</td></tr>
+    <tr><td class="num">20</td><td class="num">35.8%</td><td class="num">20 days</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Two cautions. The table assumes each turn misses independently, which Google does not promise, and the 95% is a target, so treat the chances as a planning guide and not a forecast. The last column is the worst case if every turn uses its full 24 hours. A job that is "ready by morning" on Standard is closer to "ready within the week" here.</p>
+
+<h2 id="worked-example"><span class="no">03</span>Worked example: a nightly research agent</h2>
+<p>A <strong>hypothetical</strong> agent researches a company in 8 turns. Each turn sends 30,000 tokens in and writes 2,000 tokens out. It runs 5,000 times a month on Gemini 3.5 Flash at the Standard prices above.</p>
+<ul>
+  <li>One turn: 0.03 million input tokens × $1.50 = $0.045, plus 0.002 million output tokens × $9.00 = $0.018. Total $0.063.</li>
+  <li>One job of 8 turns: 8 × $0.063 = $0.504.</li>
+  <li>5,000 jobs: 5,000 × $0.504 = $2,520 a month on Standard.</li>
+</ul>
+<p>Say 80% of the jobs (4,000) feed an overnight report and can wait. Those cost $2,016 on Standard and half that on Deferred, $1,008. The bill falls from $2,520 to $1,512, a saving of $1,008 a month, or $12,096 a year. The other 1,000 jobs stay on Standard because a person is waiting on them.</p>
+<p>The price of that saving is time. Every deferred job has 8 turns, so the chance all of them come back inside 24 hours is 0.95 to the power 8, or 66.3%. About one job in three will take longer than a day. If the report has to land by 8am, that is a failure rate you have to design around, not a rounding error.</p>
+
+<div class="box">
+  <h4>Decision rule</h4>
+  <ul>
+    <li><strong>Defer it</strong> when nobody is waiting on the answer (overnight reports, bulk enrichment, evaluations, drafts for review), the job has 4 turns or fewer or can wait N days, and the data may be stored for 7 days.</li>
+    <li><strong>Keep it on Standard</strong> for anything user-facing, anything with a deadline shorter than its turns in days, and anything that needs streaming.</li>
+    <li><strong>Split long jobs.</strong> Over about 10 turns the chance of a one-day finish is under 60%. Break the job into stages that each fit a deadline you can live with, or keep it on Standard.</li>
+    <li><strong>Do not defer regulated data.</strong> Deferred does not support zero data retention, customer-managed encryption keys, data residency, DoD IL5 or ITAR.</li>
+    <li><strong>Check the saving is worth the wait:</strong> half of the deferrable spend, per month, against the cost of a late job.</li>
+  </ul>
+</div>
+
+<p>Test your own numbers. The calculator opens on the nightly research agent above:</p>
+
+{{DEFER}}
+
+<h2 id="setup"><span class="no">04</span>Switching it on, and what breaks</h2>
+<ol>
+  <li><strong>Set the three parameters.</strong> On <span class="mono">interactions.create</span>, set <span class="mono">service_tier="deferred"</span>, <span class="mono">background=true</span> and <span class="mono">store=true</span>. Leave streaming off. Google lists minimum client library versions: <span class="mono">google-genai</span> 2.34.0 and <span class="mono">@google/genai</span> 2.32.0.</li>
+  <li><strong>Use the global endpoint.</strong> Regional, US and EU endpoints return HTTP 400. So does <span class="mono">store=false</span>, or an organisation policy that disables API storage.</li>
+  <li><strong>Resend turn-scoped fields.</strong> Tools, system instruction and generation config do not carry over to chained turns. Send them again on every turn, and chain turns with <span class="mono">previous_interaction_id</span>.</li>
+  <li><strong>Poll for the result.</strong> Statuses are queued, in progress, requires action, requires continuation, completed, incomplete, failed and cancelled. Google lists no expired status, and state older than 7 days is gone.</li>
+  <li><strong>Know what you are billed for.</strong> A turn cancelled while queued is not billed; cancelled while in progress, the calls already started are. A single-call turn that fails, including one that misses the 24-hour window, is not billed.</li>
+  <li><strong>Watch the cache.</strong> Cached prefixes may expire during a long wait, so the caching discount may not apply to every turn. Compare your first invoice with the calculator.</li>
+</ol>
+<p>Pair it with the habits in the <a href="{{SITE}}/blog/ai-api-price-changes/">monthly AI API price check</a>, and decide which agents may spend or switch tier at all using the <a href="{{SITE}}/blog/ai-agent-permissions-microsoft-insider/">four permission tiers for AI agents</a>.</p>
+
+<h2 id="help"><span class="no">05</span>If you want it set up for you</h2>
+<p>Working out which of your agent jobs can wait, splitting the long ones, and putting spending caps and fallbacks around them is part of the plumbing I build into AI pipelines, as in <a href="{{SITE}}/#work">Project Scribe</a>, which turns raw data into finished reports and invoices. If you want an agent workload costed and set up with deadlines you can trust, that is the <a href="{{SITE}}/#services">AI agent and automation work</a> I take on.</p>
+
+{{FAQ}}
+
+{{CTA}}
