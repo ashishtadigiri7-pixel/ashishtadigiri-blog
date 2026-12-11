@@ -1390,6 +1390,121 @@
       ],
       "retrieved": "7 Dec 2026",
       "disclaimer": "Educational only, not financial or legal advice. Prices, tiers and limits come from Google's own pages as read on 7 December 2026 and can change; the research agent in the worked example is hypothetical, and the on-time chances assume each turn misses independently, which Google does not state."
+    },
+    {
+      "slug": "google-december-2026-spam-update",
+      "status": "live",
+      "date": "2026-12-11",
+      "title": "Google's December spam update took 28 hours. Here is when to read it.",
+      "title_html": "Google's December spam update took 28 hours. <span class=\"grad\">Here is when to read it.</span>",
+      "dek": "Google said up to a week and finished in 28 hours. Your clean week to measure it is 10 to 16 December, which is exactly where the next core update could land.",
+      "excerpt": "Google's December 2026 spam update ended in 28 hours. The Search Console windows to read it, the trap in last year's data, and a planner.",
+      "pillar": "web",
+      "read": 6,
+      "keyword": "Google December 2026 spam update",
+      "keywords": [
+        "Google spam update December 2026",
+        "how long did the December 2026 spam update take",
+        "when to check Search Console after a spam update",
+        "spam update vs core update",
+        "Google spam update recovery",
+        "Search Status Dashboard spam update"
+      ],
+      "seo_title": "Google December 2026 Spam Update: When to Read Your Data",
+      "meta": "Google's December 2026 spam update ended in 28 hours. Get the exact Search Console windows to read it, why 2025 data misleads, and a free planner.",
+      "toc": [
+        [
+          "what-happened",
+          "What Google did on 8 and 9 December"
+        ],
+        [
+          "when-to-read",
+          "When to read it"
+        ],
+        [
+          "collision",
+          "Why the core update can spoil it"
+        ],
+        [
+          "last-year-trap",
+          "Why last year's data won't help"
+        ],
+        [
+          "worked-example",
+          "Worked example"
+        ],
+        [
+          "if-it-hit",
+          "If the drop is real"
+        ],
+        [
+          "faq",
+          "FAQ"
+        ]
+      ],
+      "components": [
+        "spamwin"
+      ],
+      "faq": [
+        [
+          "How long did the December 2026 Google spam update take?",
+          "Google's Search Status Dashboard lists it as 1 day, 4 hours. It started at 00:29 Pacific on 8 December and was logged complete at 04:45 on 9 December, per PPC Land's reading of the entry. Google had said the rollout could take up to a week."
+        ],
+        [
+          "When should I check Search Console after the spam update?",
+          "Google advises waiting until the update is complete and then allowing at least a week of data. The update finished on 9 December, so measure 10 to 16 December against 1 to 7 December and read it on 17 December."
+        ],
+        [
+          "Is the December spam update the same as the December core update?",
+          "No. They are separate updates. The core update was pre-announced on 24 November with no start date, and Google says it will announce it the day it starts. The spam update arrived without notice on 8 December."
+        ],
+        [
+          "Can I use last year's data to remove seasonality?",
+          "Not for this window. The matching days 364 days earlier, 11 to 17 December 2025, are when Google's December 2025 core update began, so last year's data is itself affected by an update."
+        ]
+      ],
+      "cta": {
+        "eyebrow": "Traffic moved after 8 December?",
+        "heading": "Find out whether the spam update did it.",
+        "body": "I run technical SEO audits and performance turnarounds for sites that live on search traffic, and I read update data with the overlap and the season taken out before anything gets rewritten.",
+        "bullets": [
+          "A clean before-and-after read of the spam update, with your own normal swing taken out",
+          "A technical audit of indexing, speed and templates for pages that lost ground",
+          "Fixed price, agreed before any work starts. NDA available."
+        ],
+        "secondary": [
+          "See Project Atlas",
+          "/#work"
+        ]
+      },
+      "sources": [
+        [
+          "Google Search Status Dashboard: ranking incident history (December 2026 spam update, 2026 updates and durations)",
+          "https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history"
+        ],
+        [
+          "Google Search Status Dashboard: December 2025 core update",
+          "https://status.search.google.com/incidents/DsirqJ1gpPRgVQeccPRv"
+        ],
+        [
+          "Google Search Status Dashboard: August 2026 spam update",
+          "https://status.search.google.com/incidents/LEubPCm2octf2uMqCFKE"
+        ],
+        [
+          "PPC Land: Up to a week, up to two: Google's December spam update took 28 hours (9 Dec 2026)",
+          "https://ppc.land/up-to-a-week-up-to-two-googles-december-spam-update-took-28-hours"
+        ],
+        [
+          "PPC Land: Google's December spam update, one week on its dashboard, two on LinkedIn (8 Dec 2026)",
+          "https://ppc.land/googles-december-spam-update-one-week-on-its-dashboard-two-on-linkedin/"
+        ],
+        [
+          "Search Engine Roundtable: Google December 2026 core update preannounced (24 Nov 2026)",
+          "https://www.seroundtable.com/google-december-2026-core-update-42615.html"
+        ]
+      ],
+      "retrieved": "10 Dec 2026",
+      "disclaimer": "Dates come from Google's Search Status Dashboard, with start and end times as reported by PPC Land, as checked on 10 December 2026. The 15 December core update start is my estimate from the CMA's notice period, not a date Google has given. The normal-swing method and the site in the worked example are mine and hypothetical."
     }
   ],
   "planned": [

@@ -211,6 +211,39 @@
     ids.forEach(function(id){$(id).addEventListener('input',run);$(id).addEventListener('change',run)}); run();
   });
 
+  // spam update window planner
+  d.querySelectorAll('[data-spamwin]').forEach(function(sw){
+    var $=function(id){return sw.querySelector('#'+id)}, ids=['sw-s','sw-e','sw-c','sw-a0','sw-a1','sw-n'];
+    var DAY=864e5, WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    function dt(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?Date.UTC(+m[1],+m[2]-1,+m[3]):NaN}
+    function fd(t){var x=new Date(t);return WD[x.getUTCDay()]+' '+x.getUTCDate()+' '+MO[x.getUTCMonth()]+' '+x.getUTCFullYear()}
+    function rg(a,b){var x=new Date(a),y=new Date(b);return x.getUTCDate()+' '+MO[x.getUTCMonth()]+' to '+y.getUTCDate()+' '+MO[y.getUTCMonth()]+' '+y.getUTCFullYear()}
+    function pct(v){return (v>=0?'+':'\u2212')+Math.abs(v*100).toFixed(1)+'%'}
+    function blank(){['sw-post','sw-pre','sw-read','sw-chg'].forEach(function(i){$(i).textContent='\u2013'})}
+    function run(){
+      var s=dt($('sw-s').value), e=dt($('sw-e').value), c=dt($('sw-c').value), vd=$('sw-verdict');
+      if(isNaN(s)||isNaN(e)||e<s){$('sw-out').textContent='Check dates';blank();vd.className='verdict';vd.textContent='The update must complete on or after the day it started.';return}
+      var start=e+DAY, end=e+7*DAY, bs=s-7*DAY, be=s-DAY;
+      $('sw-pre').textContent=rg(bs,be);
+      if(!isNaN(c)){
+        if(c<=e){$('sw-out').textContent='None';$('sw-post').textContent='\u2013';$('sw-read').textContent='\u2013';$('sw-chg').textContent='\u2013';vd.className='verdict warn';vd.textContent='The core update started before the spam update finished, so there is no clean window. Wait until the core update is complete plus a week, then compare against the week before '+fd(s)+'.';return}
+        if(c-DAY<end){end=c-DAY}
+      }
+      var clean=Math.round((end-start)/DAY)+1;
+      $('sw-post').textContent=rg(start,end);
+      if(clean<7){$('sw-out').textContent=clean+' days';$('sw-read').textContent='\u2013';$('sw-chg').textContent='\u2013';vd.className='verdict warn';vd.textContent='Only '+clean+' clean days before the core update. Don\u2019t compare a short window with a full week. Treat any change as a hint, and measure both updates together once the core update is complete.';return}
+      $('sw-out').textContent='7 days';$('sw-read').textContent=fd(end+DAY);
+      var a0=parseFloat($('sw-a0').value)||0,a1=parseFloat($('sw-a1').value)||0,n=parseFloat($('sw-n').value);
+      if(a0<=0||a1<=0||isNaN(n)||n<0){$('sw-chg').textContent='enter clicks';vd.className='verdict';vd.textContent='Enter total clicks for the two windows above from Search Console, Performance, and your normal weekly swing.';return}
+      var chg=a1/a0-1; $('sw-chg').textContent=pct(chg);
+      if(Math.abs(chg)*100>n){
+        if(chg<0){vd.className='verdict warn';vd.textContent='A drop of '+pct(-chg).replace('+','')+' is bigger than your normal swing of '+n+'%. Run the ranking drop triage on these two windows to see which pages and queries lost clicks.'}
+        else{vd.className='verdict';vd.textContent='A gain of '+pct(chg).replace('+','')+' is bigger than your normal swing of '+n+'%. Note which pages gained and leave them alone.'}
+      }else{vd.className='verdict';vd.textContent=pct(chg)+' is inside your normal swing of '+n+'%. No evidence the update moved you. Change nothing.'}
+    }
+    ids.forEach(function(id){$(id).addEventListener('input',run);$(id).addEventListener('change',run)}); run();
+  });
+
   // core update seasonal check
   d.querySelectorAll('[data-seasonal]').forEach(function(se){
     var $=function(id){return se.querySelector('#'+id)}, ids=['se-a0','se-a1','se-b0','se-b1'];

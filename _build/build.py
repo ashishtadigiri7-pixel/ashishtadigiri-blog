@@ -494,6 +494,27 @@ def defer_component():
 </div>
 <p class="note">Defaults are the hypothetical research agent in the worked example, priced at Gemini 3.5 Flash's Standard rates on Google's pricing page as read on 7 December 2026. Deferred is taken as 50% of Standard, as Google's Deferred tier page states. The on-time chance is 0.95 to the power of the number of turns, which assumes turns miss independently and treats Google's 95% target as a probability. Change the prices to match your model and invoice. Runs in your browser; nothing you enter leaves the page.</p>"""
 
+def spamwin_component():
+    return """<div class="calc" data-spamwin>
+<div class="calc-head"><span class="lbl">Spam update window planner</span></div>
+<div class="calc-body">
+<div class="inputs">
+<div class="row2"><div class="field"><label for="sw-s">Spam update started</label><input id="sw-s" type="date" value="2026-12-08"></div>
+<div class="field"><label for="sw-e">Spam update completed</label><input id="sw-e" type="date" value="2026-12-09"></div></div>
+<div class="row2"><div class="field"><label for="sw-c">Core update started (blank if not yet)</label><input id="sw-c" type="date" value=""></div>
+<div class="field"><label for="sw-n">Your normal weekly swing (%)</label><input id="sw-n" type="number" inputmode="decimal" min="0" step="0.5" value="8"></div></div>
+<div class="row2"><div class="field"><label for="sw-a0">Clicks, week before the update</label><input id="sw-a0" type="number" inputmode="numeric" min="0" step="100" value="12000"></div>
+<div class="field"><label for="sw-a1">Clicks, week after completion</label><input id="sw-a1" type="number" inputmode="numeric" min="0" step="100" value="11200"></div></div>
+</div>
+<div class="out" aria-live="polite">
+<span class="lbl">Clean days to measure</span>
+<div class="big"><span class="v" id="sw-out">7 days</span></div>
+<ul class="lines"><li><span>After</span> <b id="sw-post"></b></li><li><span>Before</span> <b id="sw-pre"></b></li><li><span>Read on</span> <b id="sw-read"></b></li><li><span>Change</span> <b id="sw-chg"></b></li></ul>
+<div class="verdict" id="sw-verdict"></div>
+</div></div>
+</div>
+<p class="note">The week after completion starts the day after Google marks the update complete. If a core update starts inside it, the window is cut short, and a window under 7 days is not compared. Your normal swing is the biggest week-on-week change in a quiet stretch with no confirmed update. The example clicks are hypothetical. Runs in your browser; nothing you enter leaves the page.</p>"""
+
 def cuwin_component():
     return """<div class="calc" data-cuwin>
 <div class="calc-head"><span class="lbl">Core update window planner</span></div>
@@ -541,6 +562,7 @@ def build_post(p):
     body = body.replace("{{AICOST}}", aicost_component() if "aicost" in p.get("components", []) else "")
     body = body.replace("{{DEFER}}", defer_component() if "defer" in p.get("components", []) else "")
     body = body.replace("{{TSCHAL}}", tschal_component() if "tschal" in p.get("components", []) else "")
+    body = body.replace("{{SPAMWIN}}", spamwin_component() if "spamwin" in p.get("components", []) else "")
     body = body.replace("{{CUWIN}}", cuwin_component() if "cuwin" in p.get("components", []) else "")
     body = body.replace("{{SEASONAL}}", seasonal_component() if "seasonal" in p.get("components", []) else "")
     body = body.replace("{{SPLIT}}", split_component() if "split" in p.get("components", []) else "")
