@@ -472,6 +472,27 @@ def tschal_component():
 </div>
 <p class="note">Sizes, fees, targets and loss limits are from Topstep's Challenges help article as read on 3 December 2026; change any field to match what you see at checkout. The coin-flip rate ignores costs, the 90-day limit and contract caps, so treat it as a ceiling. Runs in your browser; nothing you enter leaves the page.</p>"""
 
+def datafee_component():
+    return """<div class="calc" data-datafee>
+<div class="calc-head"><span class="lbl">Data fee check for funded traders</span></div>
+<div class="calc-body">
+<div class="inputs">
+<div class="row2"><div class="field"><label for="df-x">Exchanges you need data from</label><select id="df-x"><option value="1" selected>1 (CME only: NQ, MNQ, ES, MES)</option><option value="2">2</option><option value="3">3</option><option value="4">4 (CME, CBOT, NYMEX, COMEX)</option></select></div>
+<div class="field"><label for="df-pro">Professional fee per exchange, per month ($)</label><input id="df-pro" type="number" inputmode="decimal" min="0" step="0.1" value="139.20"></div></div>
+<div class="row2"><div class="field"><label for="df-np">Non-professional fee per exchange ($)</label><input id="df-np" type="number" inputmode="decimal" min="0" step="0.1" value="1.60"></div>
+<div class="field"><label for="df-sp">Your profit split (%)</label><input id="df-sp" type="number" inputmode="decimal" min="0" max="100" step="1" value="90"></div></div>
+<div class="row2"><div class="field"><label for="df-g">Your gross profit per month ($)</label><input id="df-g" type="number" inputmode="decimal" min="0" step="100" value="1500"></div>
+<div class="field"><label for="df-n">Funded traders at the firm (firm view)</label><input id="df-n" type="number" inputmode="numeric" min="0" step="10" value="200"></div></div>
+</div>
+<div class="out" aria-live="polite">
+<span class="lbl">Share of your payout the data fee takes</span>
+<div class="big"><span class="v" id="df-out">10.3%</span></div>
+<ul class="lines"><li><span>Professional data, per month</span> <b id="df-cp"></b></li><li><span>Non-professional data, per month</span> <b id="df-cn"></b></li><li><span>Gross profit needed to cover the fee</span> <b id="df-need"></b></li><li><span>Payout after the data fee</span> <b id="df-net"></b></li><li><span>Firm data bill, per month</span> <b id="df-fm"></b></li><li><span>Firm data bill, per year</span> <b id="df-fy"></b></li></ul>
+<div class="verdict" id="df-verdict"></div>
+</div></div>
+</div>
+<p class="note">Fees are from CME Group's fee list effective 1 January 2027; the professional fee is for one real-time display device and is assumed to apply per exchange, so check the package your firm actually uses. The profit, split and trader count are hypothetical. Runs in your browser; nothing you enter leaves the page.</p>"""
+
 def defer_component():
     return """<div class="calc" data-defer>
 <div class="calc-head"><span class="lbl">Deferred tier planner</span></div>
@@ -562,6 +583,7 @@ def build_post(p):
     body = body.replace("{{AICOST}}", aicost_component() if "aicost" in p.get("components", []) else "")
     body = body.replace("{{DEFER}}", defer_component() if "defer" in p.get("components", []) else "")
     body = body.replace("{{TSCHAL}}", tschal_component() if "tschal" in p.get("components", []) else "")
+    body = body.replace("{{DATAFEE}}", datafee_component() if "datafee" in p.get("components", []) else "")
     body = body.replace("{{SPAMWIN}}", spamwin_component() if "spamwin" in p.get("components", []) else "")
     body = body.replace("{{CUWIN}}", cuwin_component() if "cuwin" in p.get("components", []) else "")
     body = body.replace("{{SEASONAL}}", seasonal_component() if "seasonal" in p.get("components", []) else "")

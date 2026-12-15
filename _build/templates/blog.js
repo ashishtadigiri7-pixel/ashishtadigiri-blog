@@ -177,6 +177,27 @@
     ids.forEach(function(id){$(id).addEventListener('input',function(){if(id!=='ts-p')$('ts-sz').value='x';run()})}); run();
   });
 
+  // CME data fee check
+  d.querySelectorAll('[data-datafee]').forEach(function(df){
+    var $=function(id){return df.querySelector('#'+id)}, ids=['df-x','df-pro','df-np','df-sp','df-g','df-n'];
+    function n(id){var v=parseFloat($(id).value);return isNaN(v)||v<0?0:v}
+    function usd(v){return (v<0?'\u2212':'')+'$'+Math.abs(v).toLocaleString('en-GB',{maximumFractionDigits:2,minimumFractionDigits:Math.abs(v)<10000&&Math.round(Math.abs(v)*100)%100!==0?2:0})}
+    function run(){
+      var x=n('df-x'),pro=n('df-pro'),np=n('df-np'),sp=Math.min(100,n('df-sp'))/100,g=n('df-g'),fn=n('df-n'),vd=$('df-verdict');
+      var cp=pro*x,cn=np*x,pay=g*sp,need=sp>0?cp/sp:0,net=pay-cp,share=pay>0?cp/pay:null;
+      $('df-cp').textContent=usd(cp);$('df-cn').textContent=usd(cn);
+      $('df-need').textContent=sp>0?usd(need):'\u2013';
+      $('df-net').textContent=usd(net);
+      $('df-fm').textContent=usd(cp*fn);$('df-fy').textContent=usd(cp*fn*12);
+      if(share===null){$('df-out').textContent='\u2013';vd.className='verdict warn';vd.textContent='Enter a profit split and a gross profit above zero to see the share.';return}
+      $('df-out').textContent=(share*100).toFixed(1)+'%';
+      if(share>=1){vd.className='verdict warn';vd.textContent='The data fee is as large as your whole payout. At this profit level the account loses money every month; you need at least '+usd(need)+' gross to break even on data.'}
+      else if(share>0.10){vd.className='verdict warn';vd.textContent='Rule of thumb: above 10% of the payout, the data fee changes whether the account is worth running. Ask the firm who pays it, or size up so the gross profit clears '+usd(need*10)+' a month.'}
+      else{vd.className='verdict';vd.textContent='Under 10% of the payout: a cost to plan for, not a reason to quit. Your gross profit must clear '+usd(need)+' a month just to cover the fee.'}
+    }
+    ids.forEach(function(id){$(id).addEventListener('input',run)}); run();
+  });
+
   // core update window planner
   d.querySelectorAll('[data-cuwin]').forEach(function(cw){
     var $=function(id){return cw.querySelector('#'+id)}, ids=['cw-ns','cw-ne','cw-ds','cw-ly','cw-a0','cw-a1','cw-b0','cw-b1'];

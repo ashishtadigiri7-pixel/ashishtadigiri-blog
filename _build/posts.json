@@ -1,6 +1,121 @@
 {
   "posts": [
     {
+      "slug": "cme-non-professional-data-prop-traders",
+      "status": "live",
+      "date": "2026-12-15",
+      "title": "CME's non-professional data rule: what a funded trader pays",
+      "title_html": "CME’s non-professional data rule: <span class=\"grad\">what a funded trader pays.</span>",
+      "dek": "From 1 March 2027 CME counts only own-account, no-profit-share traders as non-professional. The fee gap, a worked example for traders and firms, and a calculator.",
+      "excerpt": "A professional data fee is $139.20 a month against $1.60 for a non-professional. What CME changed, what is unsettled, and what it does to a payout.",
+      "pillar": "prop",
+      "read": 7,
+      "keyword": "CME non-professional market data",
+      "keywords": [
+        "CME non-professional market data",
+        "CME non-professional definition 2027",
+        "prop firm market data fees",
+        "CME professional data fee",
+        "funded trader data fees",
+        "CME market data fee list 2027"
+      ],
+      "seo_title": "CME Non-Professional Data Rule 2027: What Traders Pay",
+      "meta": "CME's non-professional data rule starts 1 March 2027. See the $1.60 vs $139.20 fee gap, who may pay it, and a free calculator for your payout and firm.",
+      "toc": [
+        [
+          "what-changed",
+          "What CME changed"
+        ],
+        [
+          "fees",
+          "The fees"
+        ],
+        [
+          "unknown",
+          "What is not settled"
+        ],
+        [
+          "worked-example",
+          "Trader example"
+        ],
+        [
+          "firm-view",
+          "Firm example"
+        ],
+        [
+          "decision",
+          "What to do"
+        ],
+        [
+          "faq",
+          "FAQ"
+        ]
+      ],
+      "components": [
+        "datafee"
+      ],
+      "faq": [
+        [
+          "What is CME's new definition of a non-professional data user?",
+          "From 1 March 2027, a non-professional is an individual who trades only their own account, with personal assets, for private non-commercial investment, and with no arrangement to share profits or receive remuneration for trading. CME alone decides a person's status."
+        ],
+        [
+          "How much more does professional CME data cost than non-professional?",
+          "On CME's January 2027 fee list, non-professional top of book is $1.60 per exchange ($4.80 for all four) and a professional real-time display device is $139.20. For one exchange that is 87 times as much; for four it is about 116 times."
+        ],
+        [
+          "Does the CME change apply to simulated funded accounts?",
+          "CME's published pages do not mention simulated accounts, evaluation accounts or prop firms, so it is not settled. At least one firm already classes live funded traders as professionals. Ask your firm in writing how it will classify you after 1 March 2027."
+        ],
+        [
+          "How much profit do I need to cover a $139.20 data fee?",
+          "Divide the fee by your profit split. At 90%, $139.20 ÷ 0.90 is $154.67 of gross profit a month. On one MNQ contract at $2 a point that is about 77 points before commissions."
+        ]
+      ],
+      "cta": {
+        "eyebrow": "Funded account or prop firm?",
+        "heading": "Put the data fee into your sizing before it lands.",
+        "body": "I build risk and sizing tools for traders and prop firms: position size from the distance to your loss limit, target and stop calculators for Nasdaq and gold futures, and rules a machine can enforce.",
+        "bullets": [
+          "A risk console with live position sizing and fixed costs built in",
+          "Cost models for a firm's funded roster, checked against the real fee list",
+          "Fixed price, agreed before any work starts. NDA available."
+        ],
+        "secondary": [
+          "See Project Vault",
+          "/#work"
+        ]
+      },
+      "sources": [
+        [
+          "CME Group: Market data licence agreement updates, December 2026",
+          "https://www.cmegroup.com/market-data/files/market-data-license-agreement-updates-december-1-2026.pdf"
+        ],
+        [
+          "CME Group: Data licensing for distribution to non-professionals (updated December 2026)",
+          "https://www.cmegroup.com/market-data/files/data-licensing-for-distribution-to-non-professionals.pdf"
+        ],
+        [
+          "CME Group: Market data fee list, effective 1 January 2027",
+          "https://www.cmegroup.com/market-data/files/january-2027-market-data-fee-list.pdf"
+        ],
+        [
+          "CME Group: Market data fee list, December 2026",
+          "https://www.cmegroup.com/market-data/files/december-2026-market-data-fee-list.pdf"
+        ],
+        [
+          "CME Group: 2027 market data fee notice (10 Aug 2026)",
+          "https://www.cmegroup.com/market-data/files/2027-market-data-fee-notice-august-10-2026.pdf"
+        ],
+        [
+          "TradeDay help centre: Professional vs Non-Professional CME market data user",
+          "https://tradeday.freshdesk.com/en/support/solutions/articles/103000008841-professional-vs-non-professional-cme-market-data-user"
+        ]
+      ],
+      "retrieved": "14 Dec 2026",
+      "disclaimer": "Fees and dates come from CME Group's published fee lists and licence update as read on 14 December 2026. The $139.20 professional fee is for one real-time display device; I treat it as per exchange, based on one firm's help article, so check the package you would actually be on. The trader, the firm and all profit figures are hypothetical. This is not licensing, legal or financial advice: CME and your data vendor decide your status."
+    },
+    {
       "slug": "ai-api-price-changes",
       "status": "live",
       "date": "2026-12-01",

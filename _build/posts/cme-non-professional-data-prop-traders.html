@@ -1,0 +1,99 @@
+<p class="lede">From 1 March 2027, CME Group will count a trader as a <strong>CME non-professional market data</strong> user only if they trade their own account with personal assets and have no arrangement to share profits or be paid for trading. A funded trader on a profit split fits neither half of that. The fee gap is large: $1.60 a month for a non-professional against $139.20 for a professional, per exchange, on CME's January 2027 fee list. That is 87 times as much. CME's notice does not say how it applies to simulated funded accounts, so nobody outside CME can tell you yet who will end up paying. What you can do now is work out what the fee would cost you. This note does that with real fee numbers, a worked example for a trader and one for a firm, and a calculator.</p>
+
+<div class="box">
+  <h4>Key takeaways</h4>
+  <ul>
+    <li>CME's definition of a non-professional is a person who trades only their own account, with personal assets, and no profit-share or pay for trading. It takes effect on 1 March 2027, and data distributors have until 1 July 2027 to recategorise their users.</li>
+    <li>On the January 2027 fee list, one professional real-time display device costs $139.20 against $1.60 per exchange for non-professional top of book. For a trader who needs only CME (NQ, MNQ, ES, MES), the professional fee is $1,670.40 a year.</li>
+    <li>To cover a $139.20 fee on a 90% profit split, you need $154.67 of gross profit a month. On one MNQ contract at $2 a point, that is about 77 points before commissions.</li>
+    <li>Rule of thumb: if the data fee is above 10% of your monthly payout, it decides whether the account is worth running. Ask who pays it before you size up.</li>
+  </ul>
+</div>
+
+<h2 id="what-changed"><span class="no">01</span>What CME changed, and when</h2>
+<p>CME Group's market data licence update, published in December 2026, rewrites the definition of a non-professional subscriber. Under it, a non-professional is an individual who uses the data only for private, personal, non-commercial investment use. The trading must be for their own account, with personal assets, and with no arrangement to share profits or receive remuneration for trading. CME says it alone decides a person's status, and that certain small business entities are removed from the definition.</p>
+<div class="tablewrap">
+<table class="data">
+  <thead><tr><th>Date</th><th>What happens</th></tr></thead>
+  <tbody>
+    <tr><td>1 Dec 2026</td><td>Distributor action items begin, per CME's document</td></tr>
+    <tr><td>1 Mar 2027</td><td>The updated non-professional terms take effect; display device packages move to the new non-professional device licences</td></tr>
+    <tr><td>1 Jul 2027</td><td>Managed User Non-Display licences end; the temporary allowance for the old definition ends and distributors must have recategorised their users</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Separately, CME's August 2026 fee notice raises 2027 fees by up to 3.5%, effective 1 January 2027. That is a price rise, not a change of who pays what, but it sets the numbers used below.</p>
+
+<h2 id="fees"><span class="no">02</span>What the fees are</h2>
+<p>The two fee lists below are CME's own. The first column is the December 2026 list; the second is the one that takes over on 1 January 2027.</p>
+<div class="tablewrap">
+<table class="data">
+  <thead><tr><th>Per device, per month</th><th class="num">Dec 2026</th><th class="num">Jan 2027</th></tr></thead>
+  <tbody>
+    <tr><td>Non-professional, top of book, per exchange</td><td class="num">$1.55</td><td class="num">$1.60</td></tr>
+    <tr><td>Non-professional, top of book, all four exchanges</td><td class="num">$4.65</td><td class="num">$4.80</td></tr>
+    <tr><td>Non-professional, market depth, per exchange</td><td class="num">$12.10</td><td class="num">$12.50</td></tr>
+    <tr><td>Professional, real-time display device</td><td class="num">$134.50</td><td class="num">$139.20</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The professional line is up 3.5% ($139.20 ÷ $134.50 = 1.035), in line with the notice. A prop firm's help article for traders describes professional data as billed per exchange per month, so I treat $139.20 as the fee for one exchange. Four exchanges would be 4 × $139.20 = $556.80 a month, against $4.80 for the non-professional bundle: 116 times as much. One exchange is the case most futures traders care about. NQ, MNQ, ES and MES all trade on CME, so the comparison is $139.20 against $1.60.</p>
+<p>CME's list also shows lower per-device professional fees for E-mini products. The page does not make clear how those packages apply, so ask your data vendor which professional package you would actually be on and put that fee into the calculator.</p>
+
+<h2 id="unknown"><span class="no">03</span>What is not settled</h2>
+<p>CME's non-professional page does not mention simulated accounts, evaluation accounts, proprietary trading firms or funded traders. On its face, a profit split fails the "no arrangement to share profits" test. Whether a simulated funded account counts as "trading" in the first place is a question CME has not answered in the pages I read. Three things are known from outside CME's notice:</p>
+<ul>
+  <li>At least one firm already treats live funded traders as professionals. TradeDay's help article says traders on a free trial or paid evaluation must be non-professionals, and that once someone moves to a live funded account they become a professional subscriber and pay their own data fees at $135 per exchange per month.</li>
+  <li>I read one firm's article. Other firms may classify their traders differently, so what you pay depends on your firm and your data vendor, not only on CME's list.</li>
+  <li>Distributors have until 1 July 2027 to recategorise users, so a change may reach your account any time between 1 March and 1 July 2027.</li>
+</ul>
+<p>This is not licensing advice. Your firm and your data vendor decide how the rule is applied to you, and CME decides your status.</p>
+
+<h2 id="worked-example"><span class="no">04</span>Worked example: what the fee does to a trader's payout</h2>
+<p>A <strong>hypothetical</strong> trader needs CME data only, keeps 90% of profit, and ends up paying the professional fee of $139.20 a month ($1,670.40 a year). The payout is gross profit × 90%.</p>
+<div class="tablewrap">
+<table class="data">
+  <thead><tr><th class="num">Gross profit / month</th><th class="num">Payout (90%)</th><th class="num">Data fee</th><th class="num">Fee share of payout</th><th class="num">Payout after fee</th></tr></thead>
+  <tbody>
+    <tr><td class="num">$500</td><td class="num">$450.00</td><td class="num">$139.20</td><td class="num down">30.9%</td><td class="num">$310.80</td></tr>
+    <tr><td class="num">$1,500</td><td class="num">$1,350.00</td><td class="num">$139.20</td><td class="num down">10.3%</td><td class="num">$1,210.80</td></tr>
+    <tr><td class="num">$3,000</td><td class="num">$2,700.00</td><td class="num">$139.20</td><td class="num">5.2%</td><td class="num">$2,560.80</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The fee is flat, so it hurts most where the payout is smallest. To cover it you need gross profit of $139.20 ÷ 0.90 = <strong>$154.67 a month</strong>. On MNQ, at $2 a point, that is 77.3 points on one contract, or 15.5 points on five, before commissions. If you size contracts from your loss limit, as in the <a href="{{SITE}}/blog/mnq-vs-nq/">MNQ vs NQ note</a>, the fee is one more fixed cost to put into that sum.</p>
+<p>At the non-professional bundle price the same trader would pay $1.60 a month, which is 0.1% of the $1,350 payout. The classification, not the market, is what moves the number.</p>
+
+<p>Put in your own figures. The calculator opens on the example above:</p>
+
+{{DATAFEE}}
+
+<h2 id="firm-view"><span class="no">05</span>Worked example: what it does to a firm</h2>
+<p>Now the firm's side, again <strong>hypothetical</strong>. A firm has 200 funded traders who each need CME data, and pays the professional fee for every one.</p>
+<div class="tablewrap">
+<table class="data">
+  <thead><tr><th>Scenario</th><th class="num">Per month</th><th class="num">Per year</th></tr></thead>
+  <tbody>
+    <tr><td>200 traders, CME only, professional ($139.20)</td><td class="num">$27,840</td><td class="num">$334,080</td></tr>
+    <tr><td>200 traders, CME only, non-professional ($1.60)</td><td class="num">$320</td><td class="num">$3,840</td></tr>
+    <tr><td>200 traders, all four exchanges, professional ($556.80)</td><td class="num">$111,360</td><td class="num">$1,336,320</td></tr>
+  </tbody>
+</table>
+</div>
+<p>If that bill is spread over 12,000 evaluations sold in a year, it adds $334,080 ÷ 12,000 = $27.84 to each one. On a $150 evaluation fee that is 18.6% of the price. A firm has four choices: absorb the cost, pass it on to the trader as a data line, raise evaluation prices, or move the traders it can to products and venues with other data terms. Your firm's choice decides whether you or the firm pay, so find out which one it has made before you buy an evaluation or ask for a funded account. The trader-side maths for a fixed-fee test is in the <a href="{{SITE}}/blog/topstep-challenge-break-even/">Topstep Challenge note</a>; a data fee is a monthly cost on top of that break-even.</p>
+
+<h2 id="decision"><span class="no">06</span>What to do before 1 March</h2>
+<div class="box">
+  <h4>Decision rule</h4>
+  <ul>
+    <li><strong>Ask your firm three questions in writing:</strong> is my funded account classed as professional or non-professional today, will that change on 1 March 2027, and who pays the data fee?</li>
+    <li><strong>Work out the share:</strong> data fee ÷ (gross profit × your split). Above 10%, treat the fee as a deciding cost. Below 10%, plan for it.</li>
+    <li><strong>Buy only the exchanges you trade.</strong> A CME-only trader on a four-exchange package pays four times as much, $556.80 against $139.20.</li>
+    <li><strong>Firms:</strong> multiply funded traders × exchanges × the professional fee, divide by evaluations sold, and decide in advance whether it is absorbed, passed on or priced in.</li>
+    <li><strong>Re-check in the spring.</strong> CME has not addressed simulated accounts, so read the firm's notice again after 1 March and before 1 July 2027.</li>
+  </ul>
+</div>
+
+{{FAQ}}
+
+{{CTA}}
