@@ -1,0 +1,65 @@
+<p class="lede">Since 1 December 2026, Search Console's generative AI report shows <strong>clicks and click-through rate</strong> for your links in Google's AI Overviews and AI Mode. Until then it showed impressions only, so you could see that Google displayed you in an AI answer but not whether anyone came. Two cautions before you read your own number. AI clicks are already counted in your normal web clicks, so adding the two reports double counts. And the report has limits that decide what you can safely conclude. This note shows where to find the data, how to read it, a worked example with a calculator, and a weekly rule.</p>
+
+<div class="box">
+  <h4>Key takeaways</h4>
+  <ul>
+    <li>Clicks and average click-through rate were added to the generative AI reports for Search and Discover on 1 December 2026. Your AI clicks are a slice of your web clicks, not extra clicks on top.</li>
+    <li>The useful number is the AI click-through rate set against your click-through rate everywhere else. In the example below, AI answers earn 7.0 clicks per 1,000 impressions against 21.2 for the rest.</li>
+    <li>The report has a 1,000-row limit, Pacific Time dates, preliminary recent days, and may not appear at all for a site with few AI impressions. Read four weeks, not one day.</li>
+  </ul>
+</div>
+
+<h2 id="what-changed"><span class="no">01</span>What Google changed on 1 December</h2>
+<p>Google added clicks and average click-through rate to both generative AI performance reports, the one for Search and the one for Discover, starting 1 December 2026, according to PPC Land's reading of Google's announcement. Before that the reports counted impressions only. The Search report covers links to your site shown in AI Overviews and AI Mode.</p>
+<p>The same announcement added a Generative AI features card to the Insights report. It groups related searches and shows your impression share for each group as a range, in five bands of 20 points, and only for groups above 100 impressions. Google says it cannot show individual queries while meeting its privacy standards, which is why groups exist. The card, and a new property group view that combines web and social properties for one brand, are reaching accounts gradually, so you may not see them yet.</p>
+
+<h2 id="where-to-find-it"><span class="no">02</span>Where to find AI clicks in Search Console, and what the report leaves out</h2>
+<p>Open Performance in Search Console and choose the Generative AI report. Google's help page says it reached all properties worldwide by 31 August 2026. A filter at the top switches between "Web: text-based" for typed queries and "Web: multimodal" for image-led searches such as Google Lens. The report reads from the Web search type of the standard Performance report. Google's help page lists these limits:</p>
+<div class="tablewrap">
+<table class="data">
+  <thead><tr><th>Limit</th><th>What it means for you</th></tr></thead>
+  <tbody>
+    <tr><td>May not appear</td><td>A property with too few AI impressions, or one excluded from these features, may see no report.</td></tr>
+    <tr><td>1,000 rows</td><td>The table stops at 1,000 rows, the same cap as the standard report. Large sites need page or country filters.</td></tr>
+    <tr><td>Pacific Time</td><td>Days are cut at midnight Pacific, not your local midnight.</td></tr>
+    <tr><td>Preliminary data</td><td>The newest days can change within hours. Google shows them as a dotted line.</td></tr>
+    <tr><td>Totals differ</td><td>The chart groups by property and the table can group by page, so their totals may not match.</td></tr>
+    <tr><td>Exports</td><td>Values shown as "~" or "-" become zeros in an export.</td></tr>
+    <tr><td>Not included</td><td>Search Labs experiments and the Gemini app.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>PPC Land adds one more point from the announcement: a link counts only when it is actually shown, and a link inside a collapsed section counts once the section is opened.</p>
+
+<h2 id="double-count"><span class="no">03</span>Do AI clicks add to your web clicks?</h2>
+<p>No. Because the AI report draws on the Web search type, its clicks are part of the Web clicks in the main report. Treat them as a share. If the main report says 4,200 web clicks and the AI report says 126, then 126 of those 4,200 came from AI answers, and the other 4,074 did not. Adding them to get 4,326 inflates your traffic by 3%. I treat AI impressions as a subset of web impressions in the same way, because the report reads from the same search type. Google's help page does not say that in so many words, so the impression split is my reading.</p>
+
+<h2 id="worked-example"><span class="no">04</span>Worked example: is an AI impression worth less than a normal one?</h2>
+<p>Take a hypothetical site over the same 28 days in both reports:</p>
+<div class="box">
+  <h4>Example (hypothetical site)</h4>
+  <ul>
+    <li>Web: 4,200 clicks from 210,000 impressions. AI: 126 clicks from 18,000 impressions.</li>
+    <li>AI share of clicks: 126 ÷ 4,200 = 3.0%. AI share of impressions: 18,000 ÷ 210,000 = 8.6%.</li>
+    <li>AI click-through rate: 126 ÷ 18,000 = 0.70%, or 7.0 clicks per 1,000 impressions.</li>
+    <li>The rest: 4,074 clicks from 192,000 impressions = 2.12%, or 21.2 per 1,000.</li>
+    <li>AI converts impressions to clicks at 0.70 ÷ 2.12 = 33% of the rate of everything else. At the normal rate those AI impressions would have produced about 382 clicks, three times the 126 you got.</li>
+  </ul>
+</div>
+<p>So the site is shown in AI answers often, 8.6% of its impressions, and gets a smaller share of clicks from them, 3.0%. That does not make AI answers bad. It means impressions overstate what they are worth, so judge AI by clicks and by what those visitors do next, not by the impression count. Put your own four numbers in below.</p>
+
+{{AICLICKS}}
+
+<h2 id="weekly-rule"><span class="no">05</span>A weekly rule for reading AI clicks</h2>
+<p>This is my method, not a Google rule.</p>
+<ol>
+  <li><strong>Record four numbers every Monday</strong> for the previous seven days: web clicks, web impressions, AI clicks, AI impressions. Use the same date range in both reports, and wait until Tuesday so the dotted days settle.</li>
+  <li><strong>Log the AI share of clicks and the AI rate as a share of the rest.</strong> One week is noise. Four weeks starts to be a trend.</li>
+  <li><strong>Set a bar before you look.</strong> Use the normal week-to-week swing in your clicks, the method in the <a href="{{SITE}}/blog/google-december-2026-spam-update/">spam update note</a>. A move in AI share smaller than that swing is not evidence of anything.</li>
+  <li><strong>If AI clicks fall but web clicks do not</strong>, check whether the page that lost AI clicks lost position first, using the split in the <a href="{{SITE}}/blog/google-ranking-drop-triage/">ranking drop triage</a>.</li>
+</ol>
+<p>One gap worth stating: I have not seen Google say whether the new click columns reach back before 1 December. Check how far your chart goes before you compare to November.</p>
+
+{{FAQ}}
+
+{{CTA}}

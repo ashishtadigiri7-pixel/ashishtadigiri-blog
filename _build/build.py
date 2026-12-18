@@ -515,6 +515,25 @@ def defer_component():
 </div>
 <p class="note">Defaults are the hypothetical research agent in the worked example, priced at Gemini 3.5 Flash's Standard rates on Google's pricing page as read on 7 December 2026. Deferred is taken as 50% of Standard, as Google's Deferred tier page states. The on-time chance is 0.95 to the power of the number of turns, which assumes turns miss independently and treats Google's 95% target as a probability. Change the prices to match your model and invoice. Runs in your browser; nothing you enter leaves the page.</p>"""
 
+def aiclicks_component():
+    return """<div class="calc" data-aiclicks>
+<div class="calc-head"><span class="lbl">AI click check for Search Console</span></div>
+<div class="calc-body">
+<div class="inputs">
+<div class="row2"><div class="field"><label for="ac-wc">Web clicks (Performance, Search results)</label><input id="ac-wc" type="number" inputmode="numeric" min="0" step="10" value="4200"></div>
+<div class="field"><label for="ac-wi">Web impressions (same report)</label><input id="ac-wi" type="number" inputmode="numeric" min="0" step="100" value="210000"></div></div>
+<div class="row2"><div class="field"><label for="ac-ac">AI clicks (Generative AI report)</label><input id="ac-ac" type="number" inputmode="numeric" min="0" step="1" value="126"></div>
+<div class="field"><label for="ac-ai">AI impressions (Generative AI report)</label><input id="ac-ai" type="number" inputmode="numeric" min="0" step="100" value="18000"></div></div>
+</div>
+<div class="out" aria-live="polite">
+<span class="lbl">AI share of your web clicks</span>
+<div class="big"><span class="v" id="ac-out">3.0%</span></div>
+<ul class="lines"><li><span>AI share of web impressions</span> <b id="ac-is"></b></li><li><span>Click-through rate, AI answers</span> <b id="ac-cta"></b></li><li><span>Click-through rate, everything else</span> <b id="ac-ctr"></b></li><li><span>Clicks per 1,000 impressions, AI</span> <b id="ac-pa"></b></li><li><span>Clicks per 1,000 impressions, the rest</span> <b id="ac-pr"></b></li><li><span>AI rate as a share of the rest</span> <b id="ac-ratio"></b></li></ul>
+<div class="verdict" id="ac-verdict"></div>
+</div></div>
+</div>
+<p class="note">The defaults are a hypothetical site over 28 days, not real data. The tool treats AI clicks and impressions as part of the web totals, because Google's report draws on the Web search type; it subtracts them to get "the rest". Enter the same date range in both reports. Runs in your browser; nothing you enter leaves the page.</p>"""
+
 def spamwin_component():
     return """<div class="calc" data-spamwin>
 <div class="calc-head"><span class="lbl">Spam update window planner</span></div>
@@ -584,6 +603,7 @@ def build_post(p):
     body = body.replace("{{DEFER}}", defer_component() if "defer" in p.get("components", []) else "")
     body = body.replace("{{TSCHAL}}", tschal_component() if "tschal" in p.get("components", []) else "")
     body = body.replace("{{DATAFEE}}", datafee_component() if "datafee" in p.get("components", []) else "")
+    body = body.replace("{{AICLICKS}}", aiclicks_component() if "aiclicks" in p.get("components", []) else "")
     body = body.replace("{{SPAMWIN}}", spamwin_component() if "spamwin" in p.get("components", []) else "")
     body = body.replace("{{CUWIN}}", cuwin_component() if "cuwin" in p.get("components", []) else "")
     body = body.replace("{{SEASONAL}}", seasonal_component() if "seasonal" in p.get("components", []) else "")

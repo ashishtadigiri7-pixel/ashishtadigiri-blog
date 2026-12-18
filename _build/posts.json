@@ -1,6 +1,109 @@
 {
   "posts": [
     {
+      "slug": "search-console-ai-clicks",
+      "status": "live",
+      "date": "2026-12-18",
+      "title": "Search Console now shows AI clicks. Don't add them to your clicks.",
+      "title_html": "Search Console now shows AI clicks. <span class=\"grad\">Don't add them to your clicks.</span>",
+      "dek": "Google added clicks and click-through rate to its AI report on 1 December. Your AI clicks are a slice of your web clicks. Here is how to read them, with a calculator.",
+      "excerpt": "Search Console's AI report gained clicks and CTR on 1 December 2026. Where to find it, the double-count trap, a worked example and a calculator.",
+      "pillar": "web",
+      "read": 6,
+      "keyword": "Search Console AI clicks",
+      "keywords": [
+        "Search Console generative AI report",
+        "AI Overviews clicks Search Console",
+        "AI Mode clicks Search Console",
+        "Search Console AI click-through rate",
+        "how to read Search Console AI report",
+        "Search Console query groups"
+      ],
+      "seo_title": "Search Console AI Clicks: How to Read the New Report",
+      "meta": "Search Console now shows AI Overviews and AI Mode clicks and CTR. Find the report, avoid the double count, and check your own numbers with a free tool.",
+      "toc": [
+        [
+          "what-changed",
+          "What Google changed on 1 December"
+        ],
+        [
+          "where-to-find-it",
+          "Where to find AI clicks"
+        ],
+        [
+          "double-count",
+          "Do AI clicks add to web clicks?"
+        ],
+        [
+          "worked-example",
+          "Worked example"
+        ],
+        [
+          "weekly-rule",
+          "A weekly rule"
+        ],
+        [
+          "faq",
+          "FAQ"
+        ]
+      ],
+      "components": [
+        "aiclicks"
+      ],
+      "faq": [
+        [
+          "Where do I find AI clicks in Search Console?",
+          "Open Performance and choose the Generative AI report. Google's help page says it is available to all properties, with a filter for text-based and multimodal web searches. It may not appear if your property has too few AI impressions or is excluded from these features."
+        ],
+        [
+          "Are AI clicks included in my web clicks?",
+          "Yes. The AI report draws on the Web search type of the main Performance report, so its clicks are a subset of your web clicks. Compare them as a share. Adding the two reports counts the same visits twice."
+        ],
+        [
+          "Does Search Console show which queries trigger AI clicks?",
+          "Not individually. Google says it cannot show individual queries and keep its privacy standards, so the Insights report shows groups of related searches with impression share in five bands. Only groups above 100 impressions appear, and the card is rolling out gradually."
+        ],
+        [
+          "Why are my AI click numbers different between the chart and the table?",
+          "Google says the chart groups data by property while the table can group by page, so totals may differ. Recent days are also preliminary and can change within hours. Use full days older than two, and keep the same date range in every report."
+        ]
+      ],
+      "cta": {
+        "eyebrow": "Not sure what your search data says?",
+        "heading": "Get the AI and web numbers read properly.",
+        "body": "I run technical SEO audits and performance work for sites that live on search traffic, and I read Search Console data with overlaps and normal swings taken out before anything gets rewritten.",
+        "bullets": [
+          "A clean read of your web and AI click data, with the double count removed",
+          "A technical audit of indexing, speed and templates for pages that lost ground",
+          "Fixed price, agreed before any work starts. NDA available."
+        ],
+        "secondary": [
+          "See Project Atlas",
+          "/#work"
+        ]
+      },
+      "sources": [
+        [
+          "Google Search Console Help: Generative AI performance report (Search)",
+          "https://support.google.com/webmasters/answer/16984139"
+        ],
+        [
+          "Google Search Central Blog: Introducing Search Generative AI performance reports in Search Console (June 2026)",
+          "https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports"
+        ],
+        [
+          "PPC Land: Google now shows websites how many clicks its AI answers send (1 Dec 2026)",
+          "https://ppc.land/google-now-shows-websites-how-many-clicks-its-ai-answers-send/"
+        ],
+        [
+          "Google Search Console Help: Generative AI performance report (Discover)",
+          "https://support.google.com/webmasters/answer/16983858"
+        ]
+      ],
+      "retrieved": "17 Dec 2026",
+      "disclaimer": "The 1 December changes, query-group bands and gradual rollout come from PPC Land's report of Google's announcement; I have not read Google's own December post. The limits table is from Google's help page as retrieved on 17 December 2026. The example site, its numbers, and the weekly rule are mine and hypothetical."
+    },
+    {
       "slug": "cme-non-professional-data-prop-traders",
       "status": "live",
       "date": "2026-12-15",

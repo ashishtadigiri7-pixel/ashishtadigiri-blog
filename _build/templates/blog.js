@@ -198,6 +198,33 @@
     ids.forEach(function(id){$(id).addEventListener('input',run)}); run();
   });
 
+  // AI click check
+  d.querySelectorAll('[data-aiclicks]').forEach(function(ac){
+    var $=function(id){return ac.querySelector('#'+id)}, ids=['ac-wc','ac-wi','ac-ac','ac-ai'];
+    function n(id){var v=parseFloat($(id).value);return isNaN(v)||v<0?0:v}
+    function p(v,dp){return v.toFixed(dp)+'%'}
+    function run(){
+      var wc=n('ac-wc'),wi=n('ac-wi'),a=n('ac-ac'),ai=n('ac-ai'),vd=$('ac-verdict');
+      var dash=['ac-is','ac-cta','ac-ctr','ac-pa','ac-pr','ac-ratio'];
+      if(wc<=0||wi<=0){$('ac-out').textContent='\u2013';dash.forEach(function(i){$(i).textContent='\u2013'});vd.className='verdict';vd.textContent='Enter your web clicks and impressions from Performance, Search results, then the AI figures for the same dates.';return}
+      if(a>wc||ai>wi){$('ac-out').textContent='Check';dash.forEach(function(i){$(i).textContent='\u2013'});vd.className='verdict warn';vd.textContent='AI clicks or impressions are larger than the web totals. Google counts AI clicks inside web clicks, so check the date range matches in both reports.';return}
+      var rc=wc-a,ri=wi-ai,ca=ai>0?a/ai:0,cr=ri>0?rc/ri:0,ratio=cr>0?ca/cr:null;
+      $('ac-out').textContent=p(a/wc*100,1);
+      $('ac-is').textContent=p(ai/wi*100,1);
+      $('ac-cta').textContent=ai>0?p(ca*100,2):'\u2013';
+      $('ac-ctr').textContent=ri>0?p(cr*100,2):'\u2013';
+      $('ac-pa').textContent=ai>0?(ca*1000).toFixed(1):'\u2013';
+      $('ac-pr').textContent=ri>0?(cr*1000).toFixed(1):'\u2013';
+      $('ac-ratio').textContent=ratio===null?'\u2013':p(ratio*100,0);
+      if(ai<=0){vd.className='verdict';vd.textContent='No AI impressions: either your pages are not shown in AI answers yet, or the report is hidden because there are too few.';return}
+      if(ratio===null){vd.className='verdict';vd.textContent='Nothing left outside AI to compare with.';return}
+      if(ratio>=1){vd.className='verdict';vd.textContent='AI answers send clicks at least as often as your other results. Record this weekly and watch whether AI share of clicks rises.'}
+      else if(ratio>=0.5){vd.className='verdict';vd.textContent='AI answers send clicks at a lower rate than your other results, but not far off. Judge AI by its clicks, and track the share weekly for four weeks.'}
+      else{vd.className='verdict warn';vd.textContent='At your normal click rate, those AI impressions would have produced about '+Math.round(1/ratio*10)/10+' times as many clicks. Impressions overstate their value here, so judge AI by clicks and by what those visitors do next.'}
+    }
+    ids.forEach(function(id){$(id).addEventListener('input',run)}); run();
+  });
+
   // core update window planner
   d.querySelectorAll('[data-cuwin]').forEach(function(cw){
     var $=function(id){return cw.querySelector('#'+id)}, ids=['cw-ns','cw-ne','cw-ds','cw-ly','cw-a0','cw-a1','cw-b0','cw-b1'];
